@@ -69,5 +69,35 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/xxvi",
+      "destination": "https://chapter26-nine.vercel.app/xxvi/index.html"
+    },
+    {
+      "source": "/xxvi/",
+      "destination": "https://chapter26-nine.vercel.app/xxvi/index.html"
+    },
+    {
+      "source": "/xxvi/board",
+      "destination": "https://chapter26-nine.vercel.app/xxvi/board.html"
+    },
+    {
+      "source": "/xxvi/board/",
+      "destination": "https://chapter26-nine.vercel.app/xxvi/board.html"
+    },
+    {
+      "source": "/xxvi/api/:fn",
+      "destination": "https://chapter26-nine.vercel.app/api/:fn"
+    },
+    {
+      "source": "/xxvi/api/:fn/",
+      "destination": "https://chapter26-nine.vercel.app/api/:fn"
+    },
+    {
+      "source": "/xxvi/:path*",
+      "destination": "https://chapter26-nine.vercel.app/xxvi/:path*"
+    }
   ]
 }
