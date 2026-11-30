@@ -42,7 +42,10 @@ function initOffer() {
   document.documentElement.classList.toggle('is-sold-out', ended);
   setText('[data-price]', ended ? price.was : price.now);
   setText('[data-was]', price.was);
-  setText('[data-spots-headline]', ended ? 'Launch price has ended' : CONFIG.launchLabel);
+  setText('[data-spots-headline]', CONFIG.launchLabel);
+  // After the launch, drop the launch-price line altogether
+  const spots = $('.spots');
+  if (ended && spots) spots.hidden = true;
 }
 
 /* ---------- Welcome (coming from the /job form) ---------- */
