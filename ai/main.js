@@ -1,9 +1,9 @@
 /* Alison Eyo · The AI Productivity Workshop */
 
 const CONFIG = {
-  // Workshop start, for the countdown. The date shown on the page (SAT, 5 DEC / 8PM UK) is in index.html.
+  // Workshop start, for the countdown. The date shown on the page (SAT, 9 JAN / 8PM UK) is in index.html.
   // Leave empty ('') to hide the date and the countdown.
-  eventStart: '2026-12-05T20:00:00Z' // Sat 5 Dec, 8pm UK (GMT)
+  eventStart: '2027-01-09T20:00:00Z' // Sat 9 Jan, 8pm UK (GMT)
 };
 // Sign-ups go through the Serlzo form embedded in the dialog (index.html).
 // After submitting, the pop-up closes and a "You're in" card (thanks.js) shows in the closing section.
@@ -20,7 +20,7 @@ const pixel = (event, params = {}, custom = false) => {
 
 /* ---------- Date ---------- */
 
-// The date is fixed in the markup (SAT, 5 DEC / 8PM UK). This only starts the countdown.
+// The date is fixed in the markup (SAT, 9 JAN / 8PM UK). This only starts the countdown.
 function initEvent() {
   if (!start || isNaN(start)) {
     $$('.live-when, .nav-live').forEach(el => { el.hidden = true; });
@@ -45,7 +45,7 @@ function initCountdown() {
     const s = Math.floor(ms / 1000);
     const v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
     for (const k in v) $(`[data-cd="${k}"]`, box).textContent = pad(v[k]);
-    sticky.replaceChildren(`${v.d}d ${pad(v.h)}h ${pad(v.m)}m ${pad(v.s)}s`, Object.assign(document.createElement('small'), { textContent: 'Sat, 5 Dec · 8pm UK' }));
+    sticky.replaceChildren(`${v.d}d ${pad(v.h)}h ${pad(v.m)}m ${pad(v.s)}s`, Object.assign(document.createElement('small'), { textContent: 'Sat, 9 Jan · 8pm UK' }));
     return true;
   };
   if (!tick()) return;

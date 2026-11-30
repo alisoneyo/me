@@ -4,9 +4,9 @@
 
 const THANKS = {
   title: 'How to Use AI to Work Smarter & Get More Done (with Alison Eyo)',
-  start: '20261205T200000Z', // Sat 5 Dec, 8pm UK
-  end: '20261205T210000Z',
-  shareText: 'I’m joining Alison Eyo’s free workshop on using AI to work smarter & get more done. Sat 5 Dec, 8pm UK. Come with me:'
+  start: '20270109T200000Z', // Sat 9 Jan, 8pm UK
+  end: '20270109T210000Z',
+  shareText: 'I’m joining Alison Eyo’s free workshop on using AI to work smarter & get more done. Sat 9 Jan, 8pm UK. Come with me:'
 };
 
 (() => {
@@ -24,7 +24,7 @@ const THANKS = {
   const template = `
     <h2 class="ty-title"></h2>
     <p class="ty-sub"></p>
-    <p class="live live-dark final-when"><span class="live-label"><span class="eyebrow-dot"></span>Sat, 5 Dec</span><span class="live-sep">/</span><span>8pm UK</span><span class="live-sep">/</span><span>YouTube Live</span></p>
+    <p class="live live-dark final-when"><span class="live-label"><span class="eyebrow-dot"></span>Sat, 9 Jan</span><span class="live-sep">/</span><span>8pm UK</span><span class="live-sep">/</span><span>YouTube Live</span></p>
     <div class="ty-actions">
       <div class="ty-cal">
         <button class="ty-pill ty-cal-toggle" type="button" aria-expanded="false" aria-controls="ty-cal-options">Add to calendar<span class="ty-pill-icon">${calIcon}</span></button>
