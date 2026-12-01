@@ -9,14 +9,13 @@ const CONFIG = {
     countdownHours: 48                         // the card switches to a countdown in the last 48 hours
   },
   booking: {
-    // Paste a Cal.com or Calendly link here to take real bookings. Until then the button emails a request.
-    schedulerUrl: '',
-    email: 'hello@thealisoneyo.com',
-    minutes: 30,
-    weeksAhead: 8,
-    noticeHours: 12,
-    // Usual free times, London time. 1 = Monday … 5 = Friday. Edit to match your week.
-    hours: { 1: [], 2: ['18:30', '19:00', '19:30', '20:00'], 3: [], 4: ['18:30', '19:00', '19:30', '20:00'], 5: [] }
+    // Your Cal.com event. Times come live from Cal.com; booking and payment open in a Cal pop-up on this page.
+    username: 'alison-eyo-qjx7xv',
+    eventSlug: 'book-a-1-1-call-with-me',
+    calLink: 'alison-eyo-qjx7xv/book-a-1-1-call-with-me',
+    minutes: 45,
+    price: '£50',
+    weeksAhead: 8
   },
   // Career OS full price, one currency per visitor (same table as /replay).
   prices: { GBP: '£39', USD: '$49', NGN: '₦60K' },
@@ -44,13 +43,7 @@ const CONFIG = {
   const fmt = (d, opts, tz) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...opts }).format(d);
   const hm = (d, tz) => fmt(d, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }, tz);
   const londonParts = d => { const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: LONDON, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(d).forEach(x => { p[x.type] = +x.value; }); return p; };
-  // A London wall-clock time as a real moment
-  const fromLondon = (y, m, day, h, mi) => {
-    const guess = Date.UTC(y, m, day, h, mi), o1 = tzOffset(LONDON, new Date(guess));
-    let t = guess - o1 * 6e4; const o2 = tzOffset(LONDON, new Date(t));
-    if (o2 !== o1) t = guess - o2 * 6e4;
-    return new Date(t);
-  };
+
 
   /* ---------- London clock, with the gap to the visitor ---------- */
   const clock = $('#london-time'), diffEl = $('#time-diff');
@@ -174,88 +167,135 @@ const CONFIG = {
   const cur = /^Africa\/Lagos$/.test(userTZ) ? 'NGN' : /^Europe\//.test(userTZ) ? 'GBP' : userTZ ? 'USD' : 'GBP';
   document.querySelectorAll('[data-price]').forEach(el => { el.textContent = CONFIG.prices[cur]; });
 
-  /* ---------- Booking ---------- */
+  /* ---------- Booking: your real Cal.com times, checkout in a Cal pop-up on this page ---------- */
   const B = CONFIG.booking;
-  const bk = { week: 0, day: null, slot: null };
-  const daysEl = $('#days'), slotsEl = $('#slots'), cta = $('#book-cta');
+  const bk = { week: 0, day: null, slot: null, byDate: null, state: 'loading', booked: null };
+  const daysEl = $('#days'), slotsEl = $('#slots'), cta = $('#book-cta'), dayLabel = $('#day-label');
   const note = document.createElement('p'); note.className = 'cta-note'; note.hidden = true; cta.after(note);
   const localTimes = !sameAsLondon(new Date());
+  const tz = userTZ || LONDON;
+  const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const thisMonday = () => { const t = midnight(new Date()); return addDays(t, -((t.getDay() + 6) % 7)); };
+  const calUrl = s => `https://cal.com/${B.calLink}?${new URLSearchParams(s ? { date: ymd(s), month: ymd(s).slice(0, 7), slot: s.toISOString() } : {})}`;
+
+  const loadSlots = () => {
+    const start = midnight(new Date()), end = addDays(thisMonday(), (B.weeksAhead + 1) * 7);
+    const q = new URLSearchParams({ username: B.username, eventTypeSlug: B.eventSlug, start: ymd(start), end: ymd(end), timeZone: tz });
+    return fetch(`https://api.cal.com/v2/slots?${q}`, { headers: { 'cal-api-version': '2024-09-04' } })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(j => {
+        const byDate = {};
+        Object.entries(j.data || {}).forEach(([, list]) => list.forEach(x => { const d = new Date(x.start); (byDate[ymd(d)] = byDate[ymd(d)] || []).push(d); }));
+        Object.values(byDate).forEach(l => l.sort((a, b) => a - b));
+        bk.byDate = byDate; bk.state = 'ready';
+      });
+  };
+
   const buildWeek = () => {
-    const now = new Date(), t = londonParts(now);
-    const today = Date.UTC(t.year, t.month - 1, t.day);
-    const dow = new Date(today).getUTCDay();
-    const monday = today - ((dow + 6) % 7) * 864e5 + bk.week * 7 * 864e5;
-    return [0, 1, 2, 3, 4].map(i => {
-      const day = new Date(monday + i * 864e5), wd = day.getUTCDay();
-      const slots = (B.hours[wd] || []).map(s => { const [h, m] = s.split(':').map(Number); return fromLondon(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), h, m); })
-        .filter(d => d.getTime() - now.getTime() >= B.noticeHours * 36e5);
-      return { i, day, wd, slots };
-    });
+    const mon = addDays(thisMonday(), bk.week * 7), now = Date.now();
+    const days = [0, 1, 2, 3, 4, 5, 6].map(i => { const day = addDays(mon, i); return { i, day, slots: ((bk.byDate || {})[ymd(day)] || []).filter(s => s.getTime() > now) }; });
+    // Weekdays only, unless this week has weekend times (e.g. a Friday evening that is Saturday morning for the visitor)
+    return days.slice(5).some(d => d.slots.length) ? days : days.slice(0, 5);
   };
-  // In the visitor's time; adds the weekday when their date differs from London's (e.g. "00:30 Fri")
-  const label = s => {
-    if (!localTimes) return hm(s, LONDON);
-    const wd = tz => fmt(s, { weekday: 'short' }, tz);
-    return hm(s, userTZ) + (wd(userTZ) !== wd(LONDON) ? ` ${wd(userTZ)}` : '');
-  };
-  const renderBooking = (animate) => {
+  const label = s => hm(s, tz);
+  const firstWeekWithTimes = () => { for (let w = 0; w <= B.weeksAhead; w++) { bk.week = w; if (buildWeek().some(d => d.slots.length)) return; } bk.week = 0; };
+
+  const renderBooking = animate => {
     const week = buildWeek();
+    daysEl.style.gridTemplateColumns = `repeat(${week.length},minmax(0,1fr))`;
+    const first = week[0].day, last = week[week.length - 1].day;
+    $('#wk-label').textContent = first.getMonth() === last.getMonth()
+      ? `${MONTH[first.getMonth()]} ${first.getFullYear()}` : `${MON[first.getMonth()]} – ${MON[last.getMonth()]} ${last.getFullYear()}`;
+    $('#wk-prev').disabled = bk.week === 0 || bk.state !== 'ready';
+    $('#wk-next').disabled = bk.week === B.weeksAhead || bk.state !== 'ready';
+    if (bk.state === 'loading') {
+      daysEl.innerHTML = week.map(d => `<span class="day skel"><small>${DOW[d.day.getDay()]}</small><b>${d.day.getDate()}</b><i></i></span>`).join('');
+      dayLabel.textContent = 'Checking my calendar…'; slotsEl.innerHTML = '<span class="slot skel"></span>'.repeat(4);
+      cta.hidden = note.hidden = true; return;
+    }
+    if (bk.state === 'error') {
+      daysEl.innerHTML = ''; dayLabel.textContent = 'I couldn’t load my calendar just now.';
+      slotsEl.innerHTML = `<a class="slot open-cal" href="${calUrl()}" target="_blank" rel="noopener">See times on Cal.com ↗</a>`;
+      cta.hidden = note.hidden = true; return;
+    }
     const sel = week.find(d => d.i === bk.day && d.slots.length) || week.find(d => d.slots.length);
     bk.day = sel ? sel.i : null;
-    const first = week[0].day, last = week[4].day;
-    $('#wk-label').textContent = first.getUTCMonth() === last.getUTCMonth()
-      ? `${MONTH[first.getUTCMonth()]} ${first.getUTCFullYear()}` : `${MON[first.getUTCMonth()]} – ${MON[last.getUTCMonth()]} ${last.getUTCFullYear()}`;
-    $('#wk-prev').disabled = bk.week === 0; $('#wk-next').disabled = bk.week === B.weeksAhead;
-    daysEl.innerHTML = week.map(d => `<button type="button" class="day" data-i="${d.i}" aria-pressed="${sel && d.i === sel.i}" ${d.slots.length ? '' : 'disabled'} aria-label="${DAY[d.wd]} ${d.day.getUTCDate()} ${MONTH[d.day.getUTCMonth()]}${d.slots.length ? `, ${d.slots.length} times` : ', no times'}"><small>${DOW[d.wd]}</small><b>${d.day.getUTCDate()}</b><i></i></button>`).join('');
+    daysEl.innerHTML = week.map(d => `<button type="button" class="day" data-i="${d.i}" aria-pressed="${!!sel && d.i === sel.i}" ${d.slots.length ? '' : 'disabled'} aria-label="${DAY[d.day.getDay()]} ${d.day.getDate()} ${MONTH[d.day.getMonth()]}, ${d.slots.length ? `${d.slots.length} time${d.slots.length > 1 ? 's' : ''}` : 'no times'}"><small>${DOW[d.day.getDay()]}</small><b>${d.day.getDate()}</b><i></i></button>`).join('');
     if (sel) {
-      $('#day-label').textContent = `${DAY[sel.wd]} ${sel.day.getUTCDate()} ${MONTH[sel.day.getUTCMonth()]} · ${B.minutes} min${localTimes ? ' · your time' : ''}`;
+      dayLabel.textContent = `${DAY[sel.day.getDay()]} ${sel.day.getDate()} ${MONTH[sel.day.getMonth()]} · ${B.minutes} min · ${B.price}${localTimes ? ' · your time' : ''}`;
       slotsEl.innerHTML = sel.slots.map(s => `<button type="button" class="slot" data-t="${s.getTime()}" aria-pressed="${bk.slot === s.getTime()}">${label(s)}</button>`).join('');
     } else {
-      $('#day-label').textContent = 'This week';
-      slotsEl.innerHTML = '<span class="none">No times left this week. Try the next one.</span>';
+      dayLabel.textContent = bk.week === 0 ? 'This week' : 'That week';
+      slotsEl.innerHTML = `<span class="none">No times left ${bk.week === 0 ? 'this' : 'that'} week. Try the next one.</span>`;
     }
     if (animate && !reduce) { slotsEl.classList.remove('anim'); void slotsEl.offsetWidth; slotsEl.classList.add('anim'); }
     renderCta(sel);
   };
+
   const renderCta = sel => {
     const s = bk.slot && sel && sel.slots.find(x => x.getTime() === bk.slot);
-    if (!s) { cta.hidden = true; note.hidden = true; return; }
-    const when = `${DOW[sel.wd]} ${sel.day.getUTCDate()} ${MON[sel.day.getUTCMonth()]}, ${label(s)}`;
-    const london = `${DOW[sel.wd]} ${sel.day.getUTCDate()} ${MON[sel.day.getUTCMonth()]}, ${hm(s, LONDON)} London time`;
-    if (B.schedulerUrl) {
-      const ymd = `${sel.day.getUTCFullYear()}-${pad(sel.day.getUTCMonth() + 1)}-${pad(sel.day.getUTCDate())}`;
-      cta.href = `${B.schedulerUrl}${B.schedulerUrl.includes('?') ? '&' : '?'}date=${ymd}&month=${ymd.slice(0, 7)}&slot=${encodeURIComponent(s.toISOString())}`;
-      cta.target = '_blank'; cta.rel = 'noopener';
-      cta.textContent = `Book ${when} →`; note.hidden = true;
-    } else {
-      cta.href = `mailto:${B.email}?subject=${encodeURIComponent(`Call request: ${london}`)}&body=${encodeURIComponent(`Hi Alison,\n\nCould we have a ${B.minutes}-minute call on ${london}?\n\nWhat I'd like to talk about:\n\n`)}`;
-      cta.removeAttribute('target');
-      cta.textContent = `Request ${when} →`;
-      note.textContent = `Opens an email to ${B.email}. I’ll confirm the time.`; note.hidden = false;
-    }
+    if (!s) { cta.hidden = true; note.hidden = !bk.booked; return; }
+    cta.href = calUrl(s); cta.target = '_blank'; cta.rel = 'noopener';
+    cta.textContent = `Book ${DOW[sel.day.getDay()]} ${sel.day.getDate()} ${MON[sel.day.getMonth()]}, ${label(s)} · ${B.price} →`;
+    note.textContent = 'Next: your name and email, then pay securely with Cal.com. You’ll get a Google Meet link.'; note.hidden = false;
     if (cta.hidden) { cta.hidden = false; if (!reduce) { cta.style.animation = 'none'; void cta.offsetWidth; cta.style.animation = ''; } }
   };
-  const goWeek = d => { const w = Math.min(B.weeksAhead, Math.max(0, bk.week + d)); if (w === bk.week) return; bk.week = w; bk.day = null; bk.slot = null; renderBooking(true); };
+
+  const goWeek = d => { const w = Math.min(B.weeksAhead, Math.max(0, bk.week + d)); if (w === bk.week || bk.state !== 'ready') return; bk.week = w; bk.day = null; bk.slot = null; renderBooking(true); };
   $('#wk-prev').addEventListener('click', () => goWeek(-1));
   $('#wk-next').addEventListener('click', () => goWeek(1));
-  daysEl.addEventListener('click', e => { const b = e.target.closest('.day'); if (!b || b.disabled) return; bk.day = +b.dataset.i; bk.slot = null; renderBooking(true); daysEl.querySelector(`[data-i="${bk.day}"]`).focus(); });
+  daysEl.addEventListener('click', e => { const b = e.target.closest('button.day'); if (!b || b.disabled) return; bk.day = +b.dataset.i; bk.slot = null; renderBooking(true); daysEl.querySelector(`[data-i="${bk.day}"]`).focus(); });
   daysEl.addEventListener('keydown', e => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const all = [...daysEl.querySelectorAll('.day:not([disabled])')], i = all.indexOf(document.activeElement);
+    const all = [...daysEl.querySelectorAll('button.day:not([disabled])')], i = all.indexOf(document.activeElement);
     if (i < 0) return; e.preventDefault();
     const n = all[i + (e.key === 'ArrowRight' ? 1 : -1)];
     if (n) n.click(); else goWeek(e.key === 'ArrowRight' ? 1 : -1);
   });
   slotsEl.addEventListener('click', e => {
-    const b = e.target.closest('.slot'); if (!b) return;
+    const b = e.target.closest('button.slot'); if (!b) return;
     const t = +b.dataset.t; bk.slot = bk.slot === t ? null : t;
-    slotsEl.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed', +x.dataset.t === bk.slot));
+    slotsEl.querySelectorAll('button.slot').forEach(x => x.setAttribute('aria-pressed', +x.dataset.t === bk.slot));
     renderCta(buildWeek().find(d => d.i === bk.day));
   });
-  // Swipe the day strip to change week
   let sx = null;
   daysEl.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   daysEl.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) goWeek(dx < 0 ? 1 : -1); });
+
+  // Cal.com embed: loads when the booking card nears the screen, opens checkout as a pop-up over this page
+  let calReady = false;
+  const refresh = () => loadSlots().then(() => renderBooking(false)).catch(() => {});
+  const onBooked = () => {
+    const s = new Date(bk.slot);
+    bk.booked = s; bk.slot = null;
+    note.textContent = `Booked for ${DAY[s.getDay()]} ${s.getDate()} ${MONTH[s.getMonth()]} at ${label(s)}. Your Google Meet link is on its way to your inbox.`;
+    note.classList.add('ok'); refresh();
+  };
+  const loadCal = () => {
+    if (window.Cal) return;
+    (function (C, A, L) { const p = (a, ar) => { a.q.push(ar); }; const d = C.document; C.Cal = C.Cal || function () { const cal = C.Cal; const ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; const s = d.createElement('script'); s.src = A; s.async = true; s.onload = () => { calReady = true; }; d.head.appendChild(s); cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const ns = ar[1]; api.q = api.q || []; if (typeof ns === 'string') { cal.ns[ns] = cal.ns[ns] || api; p(cal.ns[ns], ar); p(cal, ['initNamespace', ns]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    Cal('init', 'call', { origin: 'https://cal.com' });
+    Cal.ns.call('ui', { theme: 'light', hideEventTypeDetails: false, layout: 'month_view', cssVarsPerTheme: { light: { 'cal-brand': '#171717' } } });
+    Cal.ns.call('on', { action: 'bookingSuccessfulV2', callback: onBooked });
+    Cal.ns.call('on', { action: 'linkFailed', callback: () => { calReady = false; } });
+  };
+  cta.addEventListener('click', e => {
+    if (!calReady || !window.Cal || !bk.slot) return; // without the embed the link opens Cal.com in a new tab
+    e.preventDefault();
+    const s = new Date(bk.slot);
+    Cal.ns.call('modal', { calLink: B.calLink, config: { layout: 'month_view', theme: 'light', date: ymd(s), month: ymd(s).slice(0, 7), slot: s.toISOString() } });
+  });
+  if ('IntersectionObserver' in window) {
+    const calIO = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { calIO.disconnect(); loadCal(); } }, { rootMargin: '600px' });
+    calIO.observe($('#booking'));
+  } else loadCal();
+
+  renderBooking(false);
+  loadSlots().then(() => { firstWeekWithTimes(); renderBooking(true); }).catch(() => { bk.state = 'error'; renderBooking(false); });
+  // Keep times fresh for people who leave the tab open
+  setInterval(() => { if (!bk.slot && document.visibilityState === 'visible') refresh(); }, 5 * 60000);
 
   /* ---------- Footer email: copy, or fall back to the mail app ---------- */
   const mail = $('#copy-email');
@@ -281,8 +321,6 @@ const CONFIG = {
   }
 
   /* ---------- Start ---------- */
-  tickClock(); tickWorkshop(); renderBooking(false);
+  tickClock(); tickWorkshop();
   setInterval(() => { tickClock(); tickWorkshop(); }, 1000);
-  // Re-check slots each minute so passed times drop off
-  setInterval(() => { if (!bk.slot) renderBooking(false); }, 60000);
 })();

@@ -11,7 +11,7 @@ The page at **https://www.thealisoneyo.com/** (`/index.html`), built from the Cl
 ## Settings (`CONFIG` in `home/main.js`)
 
 - **workshop:** start time (UTC), length, the `/ai/` page and the YouTube live link. The card changes on its own: *Upcoming* (photo, cursor spotlight) → *Starting soon* (a countdown in the last 48 hours) → *Live now* (links to YouTube) → *Replay* afterwards.
-- **booking:** `schedulerUrl` is empty, so picking a time opens a pre-filled email asking for that slot. Paste a Cal.com or Calendly link to take real bookings; the chosen date and time are passed along. `hours` are the usual free times in London time; edit them to match your week.
+- **booking:** your Cal.com event (`alison-eyo-qjx7xv/book-a-1-1-call-with-me`, 45 min, £50). Free times come live from Cal.com's public API in the visitor's time zone, and booking and payment open in Cal's pop-up on this page with the chosen time already filled in. Change your hours, price or length in Cal.com; update `minutes` and `price` here to match the card's labels.
 - **prices:** the Career OS full price per currency (the same table as `/replay`).
 
 ## Interactions
@@ -19,6 +19,6 @@ The page at **https://www.thealisoneyo.com/** (`/index.html`), built from the Cl
 - London clock ticks every second. Visitors in another time zone also see "5h ahead of you", and the workshop time in their own time.
 - The video plays in place (youtube-nocookie) instead of leaving the page.
 - Newsletter: the email is checked, then sent to Substack's free-subscribe endpoint. If Substack can't be reached, a link to subscribe on Substack appears instead.
-- Booking: the first free day is selected for you. Arrow keys move between days, and on a phone you can swipe the day strip to change weeks. Times show in the visitor's time zone, with the weekday added when it differs from London's.
+- Booking: shows a loading shimmer while checking the calendar, then jumps to the first week with free times and selects the first free day. Arrow keys move between days, and on a phone you can swipe the day strip to change weeks. Sat and Sun columns appear only when a week has weekend times in the visitor's zone. After a booking the card confirms it and refreshes the times. If Cal.com can't be reached, it links to your Cal.com page instead.
 - Footer "email" copies the address; if copying isn't allowed it opens the mail app.
 - Sections fade in as they scroll into view (all at once with reduced motion, and everything stays visible without JavaScript).
