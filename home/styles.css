@@ -19,6 +19,17 @@ button{font:inherit;color:inherit}
 h1,h2,p{margin:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
 [hidden]{display:none!important}
+.ri{width:1.05em;height:1.05em;fill:currentColor;flex:none;display:inline-block;vertical-align:-.17em}
+.with-ico{display:inline-flex;align-items:center;gap:4px}
+.with-ico .ri{width:14px;height:14px;color:var(--faint)}
+.round .ri{width:20px;height:20px}
+.play .ri{width:22px;height:22px;margin-left:2px}
+.play.small .ri{width:15px;height:15px;margin-left:1px}
+.check .ri{width:12px;height:12px}
+.sec-head a .ri{width:12px;height:12px;vertical-align:-.12em}
+.btn-light .ri,.speaking-cta .ri,.cta .ri{transition:transform .3s var(--ease)}
+.workshop:hover .btn-light .ri,.speaking:hover .speaking-cta .ri,.cta:hover .ri{transform:translateX(3px)}
+.cta{align-items:center;gap:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tnum{font-variant-numeric:tabular-nums}
 .faint{color:var(--faint)}

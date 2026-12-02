@@ -20,5 +20,6 @@ The page at **https://www.thealisoneyo.com/** (`/index.html`), built from the Cl
 - The video plays in place (youtube-nocookie) instead of leaving the page.
 - Newsletter: the email is checked, then sent to Substack's free-subscribe endpoint. If Substack can't be reached, a link to subscribe on Substack appears instead.
 - Booking: shows a loading shimmer while checking the calendar, then jumps to the first week with free times and selects the first free day. Arrow keys move between days, and on a phone you can swipe the day strip to change weeks. Sat and Sun columns appear only when a week has weekend times in the visitor's zone. After a booking the card confirms it and refreshes the times. If Cal.com can't be reached, it links to your Cal.com page instead.
+- Icons are Remix Icon 4.6.0 (Apache-2.0), inlined as a small SVG sprite at the top of `index.html` so they load with the page. To add one, copy its path from remixicon.com into a new `<symbol id="ri-NAME">` and use `<svg class="ri"><use href="#ri-NAME"/></svg>`.
 - Footer "email" copies the address; if copying isn't allowed it opens the mail app.
 - Sections fade in as they scroll into view (all at once with reduced motion, and everything stays visible without JavaScript).

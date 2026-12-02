@@ -25,6 +25,8 @@ const CONFIG = {
 
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
+  // Remix Icon from the sprite in index.html
+  const ico = n => `<svg class="ri" aria-hidden="true"><use href="#ri-${n}"/></svg>`;
   const LONDON = 'Europe/London';
   const userTZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -151,7 +153,7 @@ const CONFIG = {
       body: new URLSearchParams({ email, first_url: location.href, current_url: location.href }).toString()
     }).then(() => {
       const done = document.createElement('div'); done.className = 'done';
-      done.innerHTML = '<span class="check" aria-hidden="true">✓</span><span></span>';
+      done.innerHTML = `<span class="check">${ico('check-line')}</span><span></span>`;
       done.lastChild.textContent = 'You’re in. The next one lands in your inbox.';
       form.replaceWith(done);
       msg.innerHTML = 'Nothing from Substack in a few minutes? <a target="_blank" rel="noopener"></a>';
@@ -217,7 +219,7 @@ const CONFIG = {
     }
     if (bk.state === 'error') {
       daysEl.innerHTML = ''; dayLabel.textContent = 'I couldn’t load my calendar just now.';
-      slotsEl.innerHTML = `<a class="slot open-cal" href="${calUrl()}" target="_blank" rel="noopener">See times on Cal.com ↗</a>`;
+      slotsEl.innerHTML = `<a class="slot open-cal" href="${calUrl()}" target="_blank" rel="noopener">See times on Cal.com ${ico('arrow-right-up-line')}</a>`;
       cta.hidden = note.hidden = true; return;
     }
     const sel = week.find(d => d.i === bk.day && d.slots.length) || week.find(d => d.slots.length);
@@ -238,7 +240,7 @@ const CONFIG = {
     const s = bk.slot && sel && sel.slots.find(x => x.getTime() === bk.slot);
     if (!s) { cta.hidden = true; note.hidden = !bk.booked; return; }
     cta.href = calUrl(s); cta.target = '_blank'; cta.rel = 'noopener';
-    cta.textContent = `Book ${DOW[sel.day.getDay()]} ${sel.day.getDate()} ${MON[sel.day.getMonth()]}, ${label(s)} · ${B.price} →`;
+    cta.innerHTML = `Book ${DOW[sel.day.getDay()]} ${sel.day.getDate()} ${MON[sel.day.getMonth()]}, ${label(s)} · ${B.price} ${ico('arrow-right-line')}`;
     note.textContent = 'Next: your name and email, then pay securely with Cal.com. You’ll get a Google Meet link.'; note.hidden = false;
     if (cta.hidden) { cta.hidden = false; if (!reduce) { cta.style.animation = 'none'; void cta.offsetWidth; cta.style.animation = ''; } }
   };
@@ -303,7 +305,7 @@ const CONFIG = {
     if (!navigator.clipboard) return;
     e.preventDefault();
     navigator.clipboard.writeText(CONFIG.email).then(() => {
-      mail.textContent = 'copied ✓'; clearTimeout(mail._t);
+      mail.innerHTML = `copied ${ico('check-line')}`; clearTimeout(mail._t);
       mail._t = setTimeout(() => { mail.textContent = 'email'; }, 1600);
     }).catch(() => { location.href = `mailto:${CONFIG.email}`; });
   });
