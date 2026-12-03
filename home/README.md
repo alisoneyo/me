@@ -4,7 +4,8 @@ The page at **https://www.thealisoneyo.com/** (`/index.html`), built from the Cl
 
 - `/index.html`: markup and meta tags. The content is written into the page, so it works without JavaScript.
 - `home/styles.css`: tokens and styles from the handoff (single 680px column, fluid down to phones)
-- `home/main.js`: settings (`CONFIG` at the top) and all the interactions
+- `home/main.js`: settings (`CONFIG` at the top) and the working parts (clock, workshop states, video, feeds, newsletter, booking)
+- `home/motion.js`: visuals and scroll: the swaying window-blind shadows over the hero (from /job), the brown glow canvases on the workshop card and closing panel, the frosted bar, and the scroll-linked effects (hero eases back, video grows into place, Career OS sheets fan out, the closing name rises). All of it stops with reduced motion or data saver.
 - `home/assets/`: avatar and workshop picture (cropped from `/job` and `/ai` images)
 - `/api/feeds.js`: a Vercel function that returns the latest long-form YouTube video (Shorts skipped) and the latest Substack post. The edge caches it for 30 minutes. The page swaps them in on load and keeps its built-in copy if the function fails.
 

@@ -80,15 +80,17 @@ const CONFIG = {
       $('.ws-count', ws).hidden = state !== 'countdown';
     }
     const local = sameAsLondon(wsStart) ? '' : ` (${hm(wsStart, userTZ)} your time)`;
-    let meta;
-    if (state === 'replay') meta = `Recorded ${wsStart.getUTCDate()} ${MONTH[wsStart.getUTCMonth()]} ${wsStart.getUTCFullYear()}`;
-    else if (state === 'live') meta = 'Streaming now on YouTube';
+    // "Live online · (Sat 9 Jan) · 8pm UK · in N days" — the date gets a hand-drawn circle
+    const lead = $('#ws-lead'), date = $('#ws-date'), rest = $('#ws-meta');
+    const dated = state === 'upcoming' || state === 'countdown';
+    lead.hidden = date.hidden = !dated;
+    if (state === 'replay') rest.textContent = `Recorded ${wsStart.getUTCDate()} ${MONTH[wsStart.getUTCMonth()]} ${wsStart.getUTCFullYear()}`;
+    else if (state === 'live') rest.textContent = 'Streaming now on YouTube';
     else {
       const a = londonParts(new Date(now)), b = londonParts(wsStart);
       const days = Math.round((Date.UTC(b.year, b.month - 1, b.day) - Date.UTC(a.year, a.month - 1, a.day)) / 864e5);
-      meta = `Live online · Sat ${wsStart.getUTCDate()} ${MON[wsStart.getUTCMonth()]} · 8pm UK${local} · ${days > 1 ? `in ${days} days` : days === 1 ? 'tomorrow' : 'today'}`;
+      rest.textContent = ` · 8pm UK${local} · ${days > 1 ? `in ${days} days` : days === 1 ? 'tomorrow' : 'today'}`;
     }
-    $('#ws-meta').textContent = meta;
     if (state === 'countdown') {
       const s = Math.max(0, Math.floor(left / 1e3));
       $('#ws-tiles').innerHTML = [[Math.floor(s / 86400), 'DAYS'], [Math.floor(s / 3600) % 24, 'HRS'], [Math.floor(s / 60) % 60, 'MIN'], [s % 60, 'SEC']]
@@ -300,15 +302,18 @@ const CONFIG = {
   setInterval(() => { if (!bk.slot && document.visibilityState === 'visible') refresh(); }, 5 * 60000);
 
   /* ---------- Footer email: copy, or fall back to the mail app ---------- */
-  const mail = $('#copy-email');
+  const mail = $('#copy-email'), mailLabel = $('#mail-label');
   mail.addEventListener('click', e => {
     if (!navigator.clipboard) return;
     e.preventDefault();
     navigator.clipboard.writeText(CONFIG.email).then(() => {
-      mail.innerHTML = `copied ${ico('check-line')}`; clearTimeout(mail._t);
-      mail._t = setTimeout(() => { mail.textContent = 'email'; }, 1600);
+      mailLabel.textContent = 'Copied to your clipboard'; mail.classList.add('copied'); clearTimeout(mail._t);
+      mail._t = setTimeout(() => { mailLabel.textContent = CONFIG.email; mail.classList.remove('copied'); }, 1800);
     }).catch(() => { location.href = `mailto:${CONFIG.email}`; });
   });
+  // Show which time zone booking times are in
+  const tzName = $('#tz-name');
+  if (tzName && userTZ && !sameAsLondon(new Date())) tzName.textContent = `${userTZ.split('/').pop().replace(/_/g, ' ')} time`;
   $('#year').textContent = new Date().getFullYear();
 
   /* ---------- Scroll reveal ---------- */
@@ -319,7 +324,6 @@ const CONFIG = {
     els.forEach((el, i) => { el.style.transitionDelay = i < 3 ? `${i * 110}ms` : '0ms'; });
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }), { threshold: 0.1 });
     els.forEach(el => io.observe(el));
-    setTimeout(() => els.forEach(show), 2500);
   }
 
   /* ---------- Start ---------- */
