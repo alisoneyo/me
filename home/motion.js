@@ -55,8 +55,8 @@
   const tracked = $$('[data-scroll]');
   const progress = el => {
     const r = el.getBoundingClientRect(), vh = innerHeight;
-    // 0 when the top edge meets the bottom of the screen, 1 when it reaches 30% from the top
-    return clamp((vh - r.top) / (vh * .7));
+    // 0 when the top edge meets the bottom of the screen, 1 when it reaches 45% from the top
+    return clamp((vh - r.top) / (vh * .55));
   };
   const onScroll = () => {
     const y = scrollY, hh = hero.offsetHeight;
