@@ -338,30 +338,35 @@ html.note-open{overflow:hidden}
 .note:not([open]){display:none}
 .note::backdrop{background:rgba(20,16,18,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .3s}
 .note.in::backdrop{opacity:1}
-.note-stage{position:relative;width:min(620px,calc(100vw - 24px));margin:max(24px,6vh) auto 24px;padding-top:44px}
+.note-stage{position:relative;width:min(700px,calc(100vw - 24px));margin:max(24px,6vh) auto 24px;padding-top:44px}
 .env-wrap{position:relative;padding-bottom:118px;clip-path:inset(-400px -60px 0 -60px round 0 0 18px 18px);opacity:0;transform:translateY(40px) scale(.96);transition:opacity .35s var(--ease),transform .6s var(--spring)}
 .note.in .env-wrap{opacity:1;transform:none}
 .note-x{all:unset;position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);color:var(--ink);cursor:pointer;z-index:9;transition:transform .3s var(--spring)}
 .note-x:hover{transform:rotate(90deg)}
 .note-x .ri{width:20px;height:20px}
-.nenv-back{position:absolute;left:0;right:0;top:120px;bottom:0;border-radius:18px;background:#F7C8D8;z-index:1}
-.nenv-flap{position:absolute;left:0;right:0;top:120px;height:min(34%,200px);z-index:1;background:#F3B6CB;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transform:perspective(900px) rotateX(180deg);transition:transform .55s var(--ease) .35s,z-index 0s .6s}
+.nenv-back{position:absolute;left:0;right:0;top:120px;bottom:0;border-radius:0 0 18px 18px;background:#F7C8D8;z-index:1}
+.nenv-flap{position:absolute;left:0;right:0;top:120px;height:min(36%,210px);z-index:1;background:#F3B6CB;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transform:perspective(900px) rotateX(180deg);transition:transform .55s var(--ease) .35s,z-index 0s .6s}
 .nenv-front{position:absolute;left:0;right:0;bottom:0;height:calc(100% - 120px);z-index:3;border-radius:0 0 18px 18px;background:#FBD9E5;clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,0 100%);transform:translateY(calc(100% - 118px));transition:transform .55s var(--ease)}
-.card{position:relative;z-index:2;margin:0 18px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;background:#FFFDF8;border-radius:8px;box-shadow:0 2px 4px rgba(20,14,10,.08),0 30px 60px -30px rgba(20,14,10,.5);transition:transform .7s var(--ease)}
-.card-left{padding:22px 20px 18px 22px;border-right:1.5px dashed #E0D7CC;display:flex;flex-direction:column}
-.card-hi{font:700 26px/1.1 var(--hand);color:var(--ink);margin-bottom:6px}
-.card textarea{flex:1;min-height:168px;resize:none;border:0;outline:none;background:transparent repeating-linear-gradient(transparent 0 27px,#E8DFD4 27px 28px);background-attachment:local;font:700 21px/28px var(--hand);color:var(--ink);padding:0;margin:0}
-.card textarea::placeholder{color:#B8ADA9}
-.card-right{position:relative;padding:18px 18px 18px 20px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:240px}
-.stamp{position:absolute;top:16px;right:16px;width:56px;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--pink);color:#fff;border-radius:3px;box-shadow:0 0 0 3px #FFFDF8,0 0 0 4.5px #F3B6CB,0 4px 10px -2px rgba(229,0,80,.35);transform:rotate(4deg)}
-.stamp::before{content:"";position:absolute;inset:-3px;border:3px dotted #FFFDF8;border-radius:4px}
-.stamp svg{width:26px;height:30px}
-.stamp small{font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase}
-.card-fields{display:flex;flex-direction:column;gap:10px}
-.card-fields label{display:flex;align-items:baseline;gap:8px;border-bottom:1.5px dotted #D9CFC4;padding-bottom:3px}
-.card-fields span{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
-.card-fields input,.card-fields output{flex:1;min-width:0;border:0;outline:none;background:transparent;font:700 19px/1.2 var(--hand);color:var(--ink);padding:0}
-.card-fields input::placeholder{color:#B8ADA9}
+/* the postcard: paper, ruled lines every 36px, dotted centre fold with an ornament, stamp and postmark */
+.card{--rule:#DED5C7;--paper:#F8F6F1;position:relative;z-index:2;margin:0 26px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);aspect-ratio:3/2;background:var(--paper);border-radius:6px;box-shadow:0 1px 1px rgba(20,14,10,.06),0 2px 6px rgba(20,14,10,.06),0 30px 60px -28px rgba(20,14,10,.55);transition:transform .7s var(--ease)}
+.card::before{content:"";position:absolute;left:52.8%;top:84px;bottom:34px;width:3px;margin-left:-1.5px;background:radial-gradient(circle,#CFC5B6 1.3px,transparent 1.6px) center top/3px 12px repeat-y}
+.card-orn{position:absolute;left:52.8%;top:30px;width:46px;height:31px;margin-left:-23px;color:#CFC5B6}
+.card-left{display:flex;flex-direction:column;padding:62px 22px 34px 30px;min-width:0}
+.card-hi{height:46px;display:flex;align-items:flex-end;padding-bottom:4px;border-bottom:2px solid var(--rule);font:700 30px/1 var(--hand);color:var(--ink);margin:0}
+.card textarea{flex:1;min-height:180px;resize:none;border:0;outline:none;margin:0;padding:6px 0 0;background:transparent repeating-linear-gradient(transparent 0 34px,var(--rule) 34px 36px);background-attachment:local;font:700 22px/36px var(--hand);color:var(--ink)}
+.card textarea::placeholder{color:#B9AEA5}
+.card-right{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 26px 34px 30px;min-width:0}
+.postmark{position:absolute;top:26px;right:64px;width:110px;height:73px;color:rgba(120,110,100,.35);transform:rotate(-8deg)}
+.stamp{position:absolute;top:20px;right:22px;width:66px;height:80px;padding:5px;background:#fff;transform:rotate(3deg);filter:drop-shadow(0 2px 3px rgba(20,14,10,.18));-webkit-mask:radial-gradient(circle 2.6px,#0000 96%,#000) -4px -4px/8px 8px,linear-gradient(#000 0 0) 4px 4px/calc(100% - 8px) calc(100% - 8px) no-repeat;mask:radial-gradient(circle 2.6px,#0000 96%,#000) -4px -4px/8px 8px,linear-gradient(#000 0 0) 4px 4px/calc(100% - 8px) calc(100% - 8px) no-repeat}
+.stamp-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;height:100%;background:linear-gradient(160deg,#F0457F,var(--pink));color:#fff}
+.stamp-art svg{width:26px;height:30px}
+.stamp-art small{font-family:var(--mono);font-size:6.5px;letter-spacing:.08em;text-transform:uppercase}
+.stamp-art b{position:absolute;left:4px;top:3px;font:600 8px var(--mono)}
+.card-fields{display:flex;flex-direction:column;gap:6px}
+.card-fields label{display:flex;align-items:baseline;gap:10px;padding-top:12px;border-bottom:2px solid var(--rule);padding-bottom:4px;transition:border-color .2s}
+.card-fields span{flex:none;font:400 12.5px var(--mono);color:#9C928C}
+.card-fields input,.card-fields output{flex:1;min-width:0;border:0;outline:none;background:transparent;font:700 23px/1.2 var(--hand);color:var(--ink);padding:0}
+.card-fields input::placeholder{color:#B9AEA5}
 .card-fields input[aria-invalid=true]{color:var(--pink)}
 .card-fields label:focus-within{border-bottom-color:var(--pink)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -384,12 +389,15 @@ html.note-open{overflow:hidden}
 .note-done .check{width:44px;height:44px;flex-basis:44px}
 .note-done .check .ri{width:22px;height:22px}
 @media (max-width:560px){
-  .card{grid-template-columns:minmax(0,1fr);margin:0 10px}
-  .card-left{border-right:0;border-bottom:1.5px dashed #E0D7CC;padding:20px 18px 12px}
-  .card textarea{min-height:140px}
-  .card-right{min-height:0;padding:96px 18px 18px}
+  .card{grid-template-columns:minmax(0,1fr);aspect-ratio:auto;margin:0 12px}
+  .card::before,.card-orn{display:none}
+  .card-right{background:radial-gradient(circle,#CFC5B6 1.3px,transparent 1.6px) 0 0/12px 3px repeat-x}
+  .card-left{padding:26px 20px 18px 22px}
+  .card textarea{min-height:144px}
+  .card-right{padding:108px 20px 24px 22px}
   .note-spot{gap:16px}
   .envelope{width:124px;height:84px}
+  .env-letter{height:64px}
   .env-letter{height:64px}
 }
 
