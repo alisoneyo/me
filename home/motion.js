@@ -1,6 +1,6 @@
 /* Alison Eyo · home hub · visuals and scroll interactions
    - window-blind shadows swaying over the hero (from /job)
-   - a warm brown glow canvas on the workshop card (from /ai and /job)
+   - warm brown glow canvases on the workshop and speaking cards (from /ai and /job)
    - Apple-style scroll: the hero eases back, the video grows into place */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -16,6 +16,8 @@
   const glows = [
     // Workshop card: espresso to plum with a pink hot spot that follows the cursor
     { el: $('.ws-canvas'), pal: [[20, 16, 18], [44, 26, 32], [96, 34, 58], [176, 30, 86], [60, 40, 38]], bias: (u, v) => .9 - ((u - .95) ** 2 * 2 + (v - .1) ** 2 * 2.6), chk: .82 },
+    // Speaking card: the smoky brown of the old closing panel, warmed with pink
+    { el: $('.speak-canvas'), pal: [[20, 16, 18], [40, 33, 31], [78, 62, 56], [150, 52, 84], [64, 54, 50]], bias: (u, v) => .9 - ((u - .8) ** 2 * 2.2 + (v - .2) ** 2 * 2.4), chk: .76 },
   ].filter(g => g.el);
   glows.forEach(g => { g.mouse = { x: .8, y: .2, tx: .8, ty: .2 }; g.visible = true; g.ctx = g.el.getContext('2d'); });
   const drawGlow = (g, t) => {

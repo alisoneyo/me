@@ -276,25 +276,22 @@ h1,h2,p{margin:0}
 .cta:hover .ri{transform:translateX(3px)}
 .cta-note{font-size:12px;color:var(--faint);text-align:center;margin-top:-8px}
 .cta-note.ok{color:var(--ink);background:var(--pink-soft);border-radius:14px;padding:10px 12px;margin-top:0;text-align:left;font-size:13px;animation:rise .4s var(--ease)}
-/* speaking: pink card beside the booking card; topics fill the height */
-.speaking{position:relative;overflow:hidden;isolation:isolate;flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:24px;background:var(--pink);color:#fff;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-.speaking::before{content:"";position:absolute;inset:-60%;z-index:-1;background:repeating-linear-gradient(to bottom,rgba(60,0,20,0) 0 26px,rgba(60,0,20,.12) 32px 48px,rgba(60,0,20,0) 56px 62px);filter:blur(4px);transform:rotate(-9deg);mix-blend-mode:multiply;pointer-events:none;transition:transform 1.4s var(--ease)}
-.speaking:hover{transform:translateY(-3px);box-shadow:0 30px 60px -30px rgba(229,0,80,.6)}
-.speaking:hover::before{transform:rotate(-6deg) translateY(18px)}
-.speaking-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24)}
-.speaking-icon .ri{width:22px;height:22px}
-.speaking:hover .speaking-icon .ri{animation:wobble .6s var(--ease)}
-@keyframes wobble{30%{transform:rotate(-14deg)}60%{transform:rotate(10deg)}}
+/* speaking: the brown closing-panel look, beside the booking card */
+.speaking{--p:1;container-type:inline-size;position:relative;overflow:hidden;isolation:isolate;flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:14px;padding:26px 24px 24px;border-radius:24px;background:var(--espresso);color:var(--page);box-shadow:0 2px 4px rgba(17,17,17,.08),0 40px 80px -40px rgba(60,10,30,.6);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.speaking:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,17,17,.08),0 50px 90px -40px rgba(90,10,40,.7)}
+.speak-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:blur(20px) saturate(1.1);transform:scale(1.12)}
+.speak-note{color:var(--pink-d);font-size:26px;transform:rotate(-4deg);transform-origin:left;align-self:flex-start}
 .speaking-text{display:flex;flex-direction:column;gap:8px}
-.speaking-title{font-size:26px;font-weight:500;letter-spacing:-.03em;line-height:1.05}
-.speaking-text p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.86);text-wrap:pretty}
-.topics{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;flex:1}
-.topics span{font-size:12.5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);color:#fff}
-.speaking-cta{all:unset;align-self:stretch;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:6px;cursor:pointer;background:#fff;color:var(--pink);border-radius:999px;padding:11px 16px 11px 18px;font:500 14px var(--sans);box-shadow:0 8px 20px -10px rgba(60,0,20,.5);transition:transform .2s var(--spring)}
-.speaking-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.speaking-title{font-size:clamp(30px,4vw,36px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.speaking-text p{font-size:14px;line-height:1.55;color:var(--on-dark);text-wrap:pretty}
+.speaking-cta{all:unset;position:relative;z-index:1;align-self:stretch;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:6px;margin-top:8px;cursor:pointer;background:#fff;color:var(--ink);border-radius:999px;padding:12px 16px;font:500 14px var(--sans);transition:background .25s,color .25s,transform .2s var(--spring)}
+.speaking-cta:hover{background:var(--pink);color:#fff}
+.speaking-cta:focus-visible{outline:2px solid var(--pink-d);outline-offset:3px}
 .speaking-cta .ri{transition:transform .35s var(--ease)}
 .speaking-cta:hover .ri{transform:translateX(4px)}
 .speaking-cta:active{transform:scale(.96)}
+.speak-mark{position:absolute;z-index:-1;left:50%;bottom:-.12em;white-space:nowrap;font-weight:500;font-size:46cqw;line-height:1;letter-spacing:calc(-.065em + (1 - var(--p)) * .06em);color:transparent;background:linear-gradient(180deg,rgba(250,248,243,.16),rgba(250,248,243,.02));-webkit-background-clip:text;background-clip:text;transform:translate3d(-50%,calc((1 - var(--p)) * 40%),0);pointer-events:none}
+@media (max-width:560px){.speaking{min-height:320px}}
 
 /* ---------- replays ---------- */
 .replays{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
