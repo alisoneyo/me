@@ -23,6 +23,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="/home/main.js"></script>
 <script defer src="/home/motion.js"></script>
+<script defer src="/home/note.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
 <symbol id="ri-arrow-left-s-line" viewBox="0 0 24 24"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"/></symbol>
 <symbol id="ri-arrow-right-s-line" viewBox="0 0 24 24"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/></symbol>
 <symbol id="ri-play-fill" viewBox="0 0 24 24"><path d="M19.376 12.4161L8.77735 19.4818C8.54759 19.635 8.23715 19.5729 8.08397 19.3432C8.02922 19.261 8 19.1645 8 19.0658V4.93433C8 4.65818 8.22386 4.43433 8.5 4.43433C8.59871 4.43433 8.69522 4.46355 8.77735 4.5183L19.376 11.584C19.6057 11.7372 19.6678 12.0477 19.5146 12.2774C19.478 12.3323 19.4309 12.3795 19.376 12.4161Z"/></symbol>
+<symbol id="ri-close-line" viewBox="0 0 24 24"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></symbol>
 <symbol id="ri-check-line" viewBox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></symbol>
 <symbol id="ri-time-line" viewBox="0 0 24 24"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"/></symbol>
 <symbol id="ri-bank-card-line" viewBox="0 0 24 24"><path d="M3.00488 2.99979H21.0049C21.5572 2.99979 22.0049 3.4475 22.0049 3.99979V19.9998C22.0049 20.5521 21.5572 20.9998 21.0049 20.9998H3.00488C2.4526 20.9998 2.00488 20.5521 2.00488 19.9998V3.99979C2.00488 3.4475 2.4526 2.99979 3.00488 2.99979ZM20.0049 10.9998H4.00488V18.9998H20.0049V10.9998ZM20.0049 8.99979V4.99979H4.00488V8.99979H20.0049ZM14.0049 14.9998H18.0049V16.9998H14.0049V14.9998Z"/></symbol>
@@ -58,10 +60,11 @@
       </a>
     <div class="hero-in" data-hero>
 
-      <div class="me" tabindex="0" aria-label="Alison Eyo">
+      <button type="button" class="me" data-note aria-label="Say hi: leave me a note">
         <span class="me-photo"><img src="/home/assets/portrait.webp" alt="" width="200" height="200"></span>
         <span class="wave" aria-hidden="true">👋</span>
-      </div>
+        <span class="me-tip" aria-hidden="true">Say hi</span>
+      </button>
       <h1><span class="name">Alison Eyo<span class="pk">.</span></span><span class="soft">Creative technologist &amp; designer.</span></h1>
       <p class="meta"><span class="flag" aria-hidden="true"><svg viewBox="0 0 60 30"><clipPath id="uk-c"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uk-c)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></span>Based in London</p>
     </div>
@@ -158,6 +161,12 @@
     <div class="sec-head"><h2>Talk</h2></div>
     <div class="talk">
       <div class="booking" id="booking">
+        <div class="seg" role="tablist" aria-label="Ways to work with me">
+          <span class="seg-pill" aria-hidden="true"></span>
+          <button type="button" role="tab" id="tab-call" aria-controls="panel-call" aria-selected="true">1:1 call</button>
+          <button type="button" role="tab" id="tab-speak" aria-controls="panel-speak" aria-selected="false" tabindex="-1">Speaking</button>
+        </div>
+        <div class="panel" id="panel-call" role="tabpanel" aria-labelledby="tab-call">
         <div class="booking-head">
           <h2 class="booking-title">Book a 1:1 call with me</h2>
           <p class="booking-desc">Time to think through your career, product, portfolio, positioning, relocation or next big move.</p>
@@ -177,15 +186,23 @@
           <div class="slots" id="slots" role="group" aria-label="Choose a time"><a class="slot open-cal" href="https://cal.com/alison-eyo-qjx7xv/book-a-1-1-call-with-me" target="_blank" rel="noopener">See times on Cal.com <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-up-line"/></svg></a></div>
         </div>
         <a class="cta" id="book-cta" href="#" hidden></a>
+        </div>
+        <div class="panel" id="panel-speak" role="tabpanel" aria-labelledby="tab-speak" hidden>
+          <div class="booking-head">
+            <h2 class="booking-title">Invite me to speak</h2>
+            <p class="booking-desc">I talk about AI, design, careers, creativity and building a sharper mind.</p>
+          </div>
+          <div class="topics">
+            <span><svg class="ri" aria-hidden="true"><use href="#ri-mic-line"/></svg>AI</span>
+            <span><svg class="ri" aria-hidden="true"><use href="#ri-mic-line"/></svg>Design</span>
+            <span><svg class="ri" aria-hidden="true"><use href="#ri-mic-line"/></svg>Careers</span>
+            <span><svg class="ri" aria-hidden="true"><use href="#ri-mic-line"/></svg>Creativity</span>
+            <span><svg class="ri" aria-hidden="true"><use href="#ri-mic-line"/></svg>Building a sharper mind</span>
+          </div>
+          <button type="button" class="cta speak-cta" data-note data-note-prefill="Hi Alison, I'd love to invite you to speak at…">Send an invitation <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-line"/></svg></button>
+          <p class="cta-note">Opens a postcard to me. Tell me the event, date and audience.</p>
+        </div>
       </div>
-      <a class="speaking" href="mailto:hello@thealisoneyo.com?subject=Speaking%20invitation">
-        <span class="speaking-icon" aria-hidden="true"><svg class="ri"><use href="#ri-mic-line"/></svg></span>
-        <span class="speaking-text">
-          <span class="speaking-title">Invite me to speak</span>
-          <span class="topics"><span>AI</span><span>Design</span><span>Careers</span><span>Creativity</span><span>A sharper mind</span></span>
-        </span>
-        <span class="speaking-go" aria-hidden="true"><svg class="ri"><use href="#ri-arrow-right-up-line"/></svg></span>
-      </a>
     </div>
   </section>
 
@@ -198,6 +215,16 @@
       </a>
     </div>
   </section>
+  <!-- Leave a note: an envelope that opens into a postcard -->
+  <section class="note-spot" data-reveal>
+    <button type="button" class="envelope" data-note aria-label="Leave me a note">
+      <span class="env-back"></span>
+      <span class="env-letter"><i></i><i></i><i class="short"></i></span>
+      <span class="env-front"></span>
+    </button>
+    <p class="note-cta"><span class="hand">leave me a note</span><span class="faint">I read every one.</span></p>
+  </section>
+
   <footer class="foot">
     <span class="mono faint">© <span id="year">2026</span> Alison Eyo</span>
     <nav class="links" aria-label="Elsewhere">
@@ -211,6 +238,42 @@
     </nav>
   </footer>
 </main>
+
+<dialog class="note" id="note" aria-labelledby="note-title">
+  <form class="note-stage" id="note-form" method="dialog" novalidate>
+    <button type="button" class="note-x" data-close aria-label="Close"><svg class="ri" aria-hidden="true"><use href="#ri-close-line"/></svg></button>
+    <div class="env-wrap">
+    <span class="nenv-back" aria-hidden="true"></span>
+    <div class="card">
+      <div class="card-left">
+        <h2 class="card-hi" id="note-title">Dear Alison,</h2>
+        <label class="sr" for="note-msg">Your message</label>
+        <textarea id="note-msg" name="message" rows="6" maxlength="2000" placeholder="Write something nice…" required></textarea>
+      </div>
+      <div class="card-right">
+        <span class="stamp" aria-hidden="true"><svg viewBox="0 0 130 150"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 127 C10 144 33 125 48 96 C65 65 68 28 73 10 C71 47 57 80 65 108 C69 122 79 146 87 141 C94 135 81 103 66 99 C51 91 28 88 20 97 C8 110 53 105 116 96"/></g><circle fill="#fff" cx="108" cy="137" r="9"/></svg><small>London</small></span>
+        <div class="card-fields">
+          <label><span>From</span><input id="note-name" name="name" autocomplete="name" placeholder="Your name" maxlength="80" required></label>
+          <label><span>Reply to</span><input id="note-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="120" required></label>
+          <label><span>Date</span><output id="note-date"></output></label>
+          <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+      </div>
+    </div>
+    <span class="nenv-front" aria-hidden="true"></span>
+    <span class="nenv-flap" aria-hidden="true"></span>
+    <div class="note-actions">
+      <p class="note-err" id="note-err" role="alert"></p>
+      <button type="submit" class="note-send">Send <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-up-line"/></svg></button>
+    </div>
+    </div>
+    <div class="note-done" id="note-done" role="status" hidden>
+      <span class="check"><svg class="ri" aria-hidden="true"><use href="#ri-check-line"/></svg></span>
+      <b>Sent. Thank you!</b>
+      <span id="note-done-msg">I'll reply soon.</span>
+    </div>
+  </form>
+</dialog>
 
 </body>
 </html>

@@ -59,9 +59,18 @@ const CONFIG = {
     } else diffEl.textContent = '';
   };
 
-  /* ---------- Portrait: hover (or tap) to fan out the career route ---------- */
-  const me = $('#me');
-  if (me) me.addEventListener('click', () => me.setAttribute('aria-pressed', String(me.getAttribute('aria-pressed') !== 'true')));
+  /* ---------- Talk tabs: 1:1 call | Speaking ---------- */
+  const seg = $('.seg');
+  if (seg) {
+    const tabs = [...seg.querySelectorAll('[role=tab]')];
+    const pick = (t, focus) => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; const panel = document.getElementById(x.getAttribute('aria-controls')); panel.hidden = !on; if (on && !reduce) { panel.classList.remove('anim'); void panel.offsetWidth; panel.classList.add('anim'); } });
+      seg.dataset.tab = t.id === 'tab-speak' ? 'speak' : 'call';
+      if (focus) t.focus();
+    };
+    tabs.forEach(t => t.addEventListener('click', () => pick(t)));
+    seg.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); const i = tabs.indexOf(document.activeElement); pick(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true); });
+  }
 
   /* ---------- Workshop card ---------- */
   const ws = $('#workshop');
