@@ -3,11 +3,6 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/",
-      "destination": "/job/",
-      "permanent": false
-    },
-    {
       "source": "/jobs/",
       "destination": "/job/",
       "permanent": false
