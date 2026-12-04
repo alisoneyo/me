@@ -5,7 +5,7 @@ The page at **https://www.thealisoneyo.com/** (`/index.html`), built from the Cl
 - `/index.html`: markup and meta tags. The content is written into the page, so it works without JavaScript.
 - `home/styles.css`: tokens and styles from the handoff (single 680px column, fluid down to phones)
 - `home/main.js`: settings (`CONFIG` at the top) and the working parts (clock, workshop states, video, feeds, newsletter, booking)
-- `home/motion.js`: visuals and scroll: the swaying window-blind shadows over the hero (from /job), the brown glow canvases on the workshop card and closing panel, the frosted bar, and the scroll-linked effects (hero eases back, video grows into place, Career OS sheets fan out, the closing name rises). All of it stops with reduced motion or data saver.
+- `home/motion.js`: visuals and scroll: the swaying window-blind shadows over the hero (from /job), the brown glow canvases on the workshop card and closing panel, the frosted bar, and the scroll-linked effects (hero eases back, video grows into place, the closing name rises). All of it stops with reduced motion or data saver.
 - `home/assets/`: avatar and workshop picture (cropped from `/job` and `/ai` images)
 - `/api/feeds.js`: a Vercel function that returns the latest long-form YouTube video (Shorts skipped) and the latest Substack post. The edge caches it for 30 minutes. The page swaps them in on load and keeps its built-in copy if the function fails.
 
@@ -13,7 +13,7 @@ The page at **https://www.thealisoneyo.com/** (`/index.html`), built from the Cl
 
 - **workshop:** start time (UTC), length, the `/ai/` page and the YouTube live link. The card changes on its own: *Upcoming* (photo, cursor spotlight) → *Starting soon* (a countdown in the last 48 hours) → *Live now* (links to YouTube) → *Replay* afterwards.
 - **booking:** your Cal.com event (`alison-eyo-qjx7xv/book-a-1-1-call-with-me`, 45 min, £50). Free times come live from Cal.com's public API in the visitor's time zone, and booking and payment open in Cal's pop-up on this page with the chosen time already filled in. Change your hours, price or length in Cal.com; update `minutes` and `price` here to match the card's labels.
-- **prices:** the Career OS full price per currency (the same table as `/replay`).
+- **Resources:** one card per product in `index.html` (search for `class="shop"`). To add a product, copy a card and change its link, image (put it in `home/assets/`), title, line and price. The grid makes room on its own. Prices are written as Serlzo shows them (USD).
 
 ## Interactions
 
