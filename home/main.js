@@ -228,7 +228,7 @@ const CONFIG = {
     bk.day = sel ? sel.i : null;
     daysEl.innerHTML = week.map(d => `<button type="button" class="day" data-i="${d.i}" aria-pressed="${!!sel && d.i === sel.i}" ${d.slots.length ? '' : 'disabled'} aria-label="${DAY[d.day.getDay()]} ${d.day.getDate()} ${MONTH[d.day.getMonth()]}, ${d.slots.length ? `${d.slots.length} time${d.slots.length > 1 ? 's' : ''}` : 'no times'}"><small>${DOW[d.day.getDay()]}</small><b>${d.day.getDate()}</b><i></i></button>`).join('');
     if (sel) {
-      dayLabel.textContent = `${DAY[sel.day.getDay()]} ${sel.day.getDate()} ${MONTH[sel.day.getMonth()]} · ${B.minutes} min · ${B.price}${localTimes ? ' · your time' : ''}`;
+      dayLabel.textContent = `${DAY[sel.day.getDay()]} ${sel.day.getDate()} ${MONTH[sel.day.getMonth()]} · ${B.minutes} min · ${B.price}`;
       slotsEl.innerHTML = sel.slots.map(s => `<button type="button" class="slot" data-t="${s.getTime()}" aria-pressed="${bk.slot === s.getTime()}">${label(s)}</button>`).join('');
     } else {
       dayLabel.textContent = bk.week === 0 ? 'This week' : 'That week';
@@ -311,9 +311,6 @@ const CONFIG = {
       mail._t = setTimeout(() => { mailLabel.textContent = CONFIG.email; mail.classList.remove('copied'); }, 1800);
     }).catch(() => { location.href = `mailto:${CONFIG.email}`; });
   });
-  // Show which time zone booking times are in
-  const tzName = $('#tz-name');
-  if (tzName && userTZ && !sameAsLondon(new Date())) tzName.textContent = `${userTZ.split('/').pop().replace(/_/g, ' ')} time`;
   $('#year').textContent = new Date().getFullYear();
 
   /* ---------- Scroll reveal ---------- */
