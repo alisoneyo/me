@@ -36,7 +36,7 @@
 <symbol id="ri-check-line" viewBox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></symbol>
 <symbol id="ri-time-line" viewBox="0 0 24 24"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"/></symbol>
 <symbol id="ri-bank-card-line" viewBox="0 0 24 24"><path d="M3.00488 2.99979H21.0049C21.5572 2.99979 22.0049 3.4475 22.0049 3.99979V19.9998C22.0049 20.5521 21.5572 20.9998 21.0049 20.9998H3.00488C2.4526 20.9998 2.00488 20.5521 2.00488 19.9998V3.99979C2.00488 3.4475 2.4526 2.99979 3.00488 2.99979ZM20.0049 10.9998H4.00488V18.9998H20.0049V10.9998ZM20.0049 8.99979V4.99979H4.00488V8.99979H20.0049ZM14.0049 14.9998H18.0049V16.9998H14.0049V14.9998Z"/></symbol>
-<symbol id="ri-mail-line" viewBox="0 0 24 24"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z"/></symbol>
+<symbol id="ri-mic-line" viewBox="0 0 24 24"><path d="M11.9998 3C10.3429 3 8.99976 4.34315 8.99976 6V10C8.99976 11.6569 10.3429 13 11.9998 13C13.6566 13 14.9998 11.6569 14.9998 10V6C14.9998 4.34315 13.6566 3 11.9998 3ZM11.9998 1C14.7612 1 16.9998 3.23858 16.9998 6V10C16.9998 12.7614 14.7612 15 11.9998 15C9.23833 15 6.99976 12.7614 6.99976 10V6C6.99976 3.23858 9.23833 1 11.9998 1ZM3.05469 11H5.07065C5.55588 14.3923 8.47329 17 11.9998 17C15.5262 17 18.4436 14.3923 18.9289 11H20.9448C20.4837 15.1716 17.1714 18.4839 12.9998 18.9451V23H10.9998V18.9451C6.82814 18.4839 3.51584 15.1716 3.05469 11Z"/></symbol>
 </svg>
 <!-- Frosted bar that slides in once the hero has scrolled away -->
 <div class="bar" id="bar" aria-hidden="true">
@@ -58,16 +58,10 @@
       </a>
     <div class="hero-in" data-hero>
 
-      <button type="button" class="me" id="me" aria-label="Alison Eyo. Hover or tap to see my route: medical biochemistry, oil and gas, fintech, then AI" aria-pressed="false">
-        <span class="me-eras" aria-hidden="true">
-          <span class="era"><img src="/job/assets/era-undergrad-thumb.webp" alt="" width="180" height="320"><small>Biochem</small></span>
-          <span class="era"><img src="/job/assets/era-oilgas-thumb.webp" alt="" width="427" height="320"><small>Oil &amp; gas</small></span>
-          <span class="era"><img src="/job/assets/era-fintech-thumb.webp" alt="" width="240" height="320"><small>Fintech</small></span>
-          <span class="era"><img src="/job/assets/era-creativeai-thumb.webp" alt="" width="213" height="320"><small>AI, now</small></span>
-        </span>
+      <div class="me" tabindex="0" aria-label="Alison Eyo">
         <span class="me-photo"><img src="/home/assets/portrait.webp" alt="" width="200" height="200"></span>
-        <span class="me-hint hand" aria-hidden="true">my route →</span>
-      </button>
+        <span class="wave" aria-hidden="true">👋</span>
+      </div>
       <h1><span class="name">Alison Eyo<span class="pk">.</span></span><span class="soft">Creative technologist &amp; designer.</span></h1>
       <p class="meta"><span class="flag" aria-hidden="true"><svg viewBox="0 0 60 30"><clipPath id="uk-c"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uk-c)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></span>Based in London</p>
     </div>
@@ -81,7 +75,7 @@
         <span class="pill"><span class="live-dot" aria-hidden="true"></span><span id="ws-pill">UPCOMING · LIVE WORKSHOP</span></span>
         <div class="ws-text">
           <span class="ws-title">How to Use AI to <span class="pk-d">Work Smarter &amp; Get More Done</span></span>
-          <span class="ws-meta"><span class="circled" id="ws-date">Sat, 9 Jan 2027<svg class="circle-draw" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 25 C6 10 40 4 66 5 C96 6 116 12 113 24 C110 37 74 41 50 40 C24 39 5 33 9 21 C12 13 24 9 36 8"/></svg></span><span id="ws-meta"> · 8pm</span></span>
+          <span class="ws-meta"><span id="ws-date">Sat, 9 Jan 2027</span><span id="ws-meta"> · 8pm</span></span>
         </div>
         <div class="ws-actions">
           <span class="btn-light" id="ws-cta">Save my seat <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-line"/></svg></span>
@@ -111,12 +105,11 @@
   </section>
 
   <section class="block" data-reveal>
-    <div class="sec-head"><h2>Newsletter</h2><a href="https://thealisoneyo.substack.com" target="_blank" rel="noopener">Substack <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-up-line"/></svg></a></div>
+    <div class="sec-head"><h2>Newsletter</h2><a href="https://thealisoneyo.substack.com" target="_blank" rel="noopener">More on Substack <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-up-line"/></svg></a></div>
     <p class="promise">Notes for curious builders on products, experiences and <span class="pk">careers.</span></p>
     <a class="post featured" id="post" href="https://thealisoneyo.substack.com/p/resisting-cognitive-surrender-are" target="_blank" rel="noopener">
       <span class="post-cover"><img src="https://substackcdn.com/image/fetch/w_1100,c_limit,f_auto,q_auto:good/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F06c998a6-5bde-42e4-8fde-d2f94f0617d0_1376x768.png" alt="" loading="lazy" width="1376" height="768"></span>
       <span class="post-text">
-        <span class="post-kicker">Featured essay · 19 min read</span>
         <span class="post-title">Resisting cognitive surrender: Are you using AI or letting it think for you?</span>
         <span class="post-excerpt">Tony Fadell’s warning about “cognitive surrender”, and how to use ChatGPT, Claude, and AI tools without outsourcing your judgment, creativity, or point of view.</span>
         <span class="post-read">Read the essay <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-line"/></svg></span>
@@ -135,24 +128,34 @@
     <!-- One card per product. To add one, copy a card, change the link, image, text and price. The grid makes room on its own. -->
     <div class="shop">
       <a class="item" href="https://thealisoneyo.serlzo.me/career-os-your-ai-job-application-system" target="_blank" rel="noopener">
-        <span class="item-cover"><img src="/home/assets/product-career-os.webp" alt="" loading="lazy" width="960" height="540"></span>
+        <span class="item-cover"><img src="/home/assets/product-career-os.webp" alt="" loading="lazy" width="960" height="540"><span class="item-badge">For job seekers</span></span>
         <span class="item-text">
-          <span class="item-row"><span class="item-title">Career OS <span class="plus">+ my resume template</span></span><span class="price tnum">$45 <s>$60</s></span></span>
-          <span class="item-desc">The AI system I use to apply for jobs. Paste any job ad and get a tailored, interview-ready application in about 20 minutes.</span>
+          <span class="item-row"><span class="item-title">Career OS <span class="plus">+ my resume template</span></span></span>
+          <span class="item-desc">The AI system I used to land a six-figure role and several offers. Paste any job ad and get a tailored, interview-ready application in about 20 minutes.</span>
+          <span class="ticks">
+            <span><svg class="ri" aria-hidden="true"><use href="#ri-check-line"/></svg>Works inside ChatGPT or Claude</span>
+            <span><svg class="ri" aria-hidden="true"><use href="#ri-check-line"/></svg>Resume template, job tracker and setup guide</span>
+          </span>
+          <span class="buy-row"><span class="buy">Get Career OS <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-line"/></svg></span><span class="price tnum">$45 <s>$60</s></span></span>
         </span>
       </a>
       <a class="item" href="https://thealisoneyo.serlzo.me/build-better-with-ai-the-claude-course-guide" target="_blank" rel="noopener">
-        <span class="item-cover"><img src="/home/assets/product-claude-guide.webp" alt="" loading="lazy" width="960" height="480"></span>
+        <span class="item-cover"><img src="/home/assets/product-claude-guide.webp" alt="" loading="lazy" width="960" height="480"><span class="item-badge">New to AI? Start here</span></span>
         <span class="item-text">
-          <span class="item-row"><span class="item-title">The Claude Course Guide</span><span class="price tnum">$3 <s>$6</s></span></span>
-          <span class="item-desc">Seven free official Anthropic courses, organised by what you want to improve: how AI works, using Claude, workflows and building.</span>
+          <span class="item-row"><span class="item-title">The Claude Course Guide</span></span>
+          <span class="item-desc">Know nothing about AI? This is a good place to start. Seven free, official Anthropic courses, put in order by what you want to get better at.</span>
+          <span class="ticks">
+            <span><svg class="ri" aria-hidden="true"><use href="#ri-check-line"/></svg>How AI works, using Claude, workflows, building</span>
+            <span><svg class="ri" aria-hidden="true"><use href="#ri-check-line"/></svg>Better results without collecting more prompts</span>
+          </span>
+          <span class="buy-row"><span class="buy">Get the guide <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-line"/></svg></span><span class="price tnum">$3 <s>$6</s></span></span>
         </span>
       </a>
     </div>
   </section>
 
   <section class="block" data-reveal id="talk">
-    <div class="sec-head"><h2>Talk</h2><span>1:1 calls &amp; speaking</span></div>
+    <div class="sec-head"><h2>Talk</h2></div>
     <div class="talk">
       <div class="booking" id="booking">
         <div class="booking-head">
@@ -176,8 +179,12 @@
         <a class="cta" id="book-cta" href="#" hidden></a>
       </div>
       <a class="speaking" href="mailto:hello@thealisoneyo.com?subject=Speaking%20invitation">
-        <span class="speaking-text"><span class="speaking-title">Speaking</span><span>I talk about AI, design, careers, creativity and building a sharper mind.</span></span>
-        <span class="speaking-cta">Invite me to speak <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-line"/></svg></span>
+        <span class="speaking-icon" aria-hidden="true"><svg class="ri"><use href="#ri-mic-line"/></svg></span>
+        <span class="speaking-text">
+          <span class="speaking-title">Invite me to speak</span>
+          <span class="topics"><span>AI</span><span>Design</span><span>Careers</span><span>Creativity</span><span>A sharper mind</span></span>
+        </span>
+        <span class="speaking-go" aria-hidden="true"><svg class="ri"><use href="#ri-arrow-right-up-line"/></svg></span>
       </a>
     </div>
   </section>
@@ -191,27 +198,19 @@
       </a>
     </div>
   </section>
+  <footer class="foot">
+    <span class="mono faint">© <span id="year">2026</span> Alison Eyo</span>
+    <nav class="links" aria-label="Elsewhere">
+      <a href="https://www.youtube.com/@thealisoneyo" target="_blank" rel="noopener">youtube</a><i>·</i>
+      <a href="https://thealisoneyo.substack.com" target="_blank" rel="noopener">substack</a><i>·</i>
+      <a href="https://www.linkedin.com/in/alison-eyo/" target="_blank" rel="noopener">linkedin</a><i>·</i>
+      <a href="https://www.instagram.com/thealisoneyo" target="_blank" rel="noopener">instagram</a><i>·</i>
+      <a href="https://www.tiktok.com/@thealisoneyo" target="_blank" rel="noopener">tiktok</a><i>·</i>
+      <a href="https://x.com/thealisoneyo" target="_blank" rel="noopener">x</a><i>·</i>
+      <a href="mailto:hello@thealisoneyo.com" id="copy-email"><span id="mail-label">email</span></a>
+    </nav>
+  </footer>
 </main>
 
-<!-- Closing panel: the dark brown card from /ai and /job -->
-<footer class="closing" data-scroll="closing">
-  <div class="closing-panel">
-    <canvas class="closing-canvas" width="64" height="36" aria-hidden="true"></canvas>
-    <div class="closing-top">
-      <span class="hand closing-note">say hello</span>
-      <a class="closing-mail" href="mailto:hello@thealisoneyo.com" id="copy-email"><span id="mail-label">hello@thealisoneyo.com</span> <svg class="ri" aria-hidden="true"><use href="#ri-mail-line"/></svg></a>
-      <nav class="links" aria-label="Elsewhere">
-        <a href="https://www.youtube.com/@thealisoneyo" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://thealisoneyo.substack.com" target="_blank" rel="noopener">Substack</a>
-        <a href="https://www.linkedin.com/in/alison-eyo/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.instagram.com/thealisoneyo" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@thealisoneyo" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://x.com/thealisoneyo" target="_blank" rel="noopener">X</a>
-      </nav>
-    </div>
-    <div class="wordmark" aria-hidden="true"><span>Alison Eyo</span></div>
-    <div class="closing-foot"><span class="mono">© <span id="year">2026</span> Alison Eyo</span><span class="mono">Built in London</span></div>
-  </div>
-</footer>
 </body>
 </html>

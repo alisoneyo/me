@@ -73,7 +73,9 @@ const CONFIG = {
   const wsDateText = fmt(wsStart, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, wsTZ).replace(/^(\w+)/, '$1,').replace(',,', ',');
   const wsTimeText = (() => {
     const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: wsTZ, hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(wsStart).forEach(x => { p[x.type] = x.value; });
-    return `${p.hour}${p.minute !== '00' ? `:${p.minute}` : ''}${(p.dayPeriod || '').toLowerCase().replace(/\./g, '').replace(/\s/g, '')}`;
+    let zone = '';
+    try { zone = new Intl.DateTimeFormat('en-US', { timeZone: wsTZ, timeZoneName: 'short' }).formatToParts(wsStart).find(x => x.type === 'timeZoneName').value; } catch (e) {}
+    return `${p.hour}${p.minute !== '00' ? `:${p.minute}` : ''}${(p.dayPeriod || '').toLowerCase().replace(/\./g, '').replace(/\s/g, '')}${zone ? ` ${zone}` : ''}`;
   })();
   const cd = { d: $('[data-cd=d]'), h: $('[data-cd=h]'), m: $('[data-cd=m]'), s: $('[data-cd=s]') };
   const tickWorkshop = () => {
@@ -307,8 +309,8 @@ const CONFIG = {
     if (!navigator.clipboard) return;
     e.preventDefault();
     navigator.clipboard.writeText(CONFIG.email).then(() => {
-      mailLabel.textContent = 'Copied to your clipboard'; mail.classList.add('copied'); clearTimeout(mail._t);
-      mail._t = setTimeout(() => { mailLabel.textContent = CONFIG.email; mail.classList.remove('copied'); }, 1800);
+      mailLabel.textContent = 'copied ✓'; mail.classList.add('copied'); clearTimeout(mail._t);
+      mail._t = setTimeout(() => { mailLabel.textContent = 'email'; mail.classList.remove('copied'); }, 1800);
     }).catch(() => { location.href = `mailto:${CONFIG.email}`; });
   });
   $('#year').textContent = new Date().getFullYear();
