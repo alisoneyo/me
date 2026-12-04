@@ -5,8 +5,7 @@ const CONFIG = {
     start: '2027-01-09T20:00:00Z',            // Sat 9 Jan 2027, 8pm UK (GMT)
     minutes: 120,
     pageUrl: '/ai/',
-    liveUrl: 'https://www.youtube.com/watch?v=MOGoOagNRlI',
-    countdownHours: 48                         // the card switches to a countdown in the last 48 hours
+    liveUrl: 'https://www.youtube.com/watch?v=MOGoOagNRlI'
   },
   booking: {
     // Your Cal.com event. Times come live from Cal.com; booking and payment open in a Cal pop-up on this page.
@@ -50,6 +49,7 @@ const CONFIG = {
   /* ---------- London clock, with the gap to the visitor ---------- */
   const clock = $('#london-time'), diffEl = $('#time-diff');
   const tickClock = () => {
+    if (!clock) return; // the hero no longer shows the time
     const now = new Date();
     clock.textContent = hm(now, LONDON);
     clock.dateTime = now.toISOString();
@@ -61,40 +61,46 @@ const CONFIG = {
     } else diffEl.textContent = '';
   };
 
+  /* ---------- Portrait: hover (or tap) to fan out the career route ---------- */
+  const me = $('#me');
+  if (me) me.addEventListener('click', () => me.setAttribute('aria-pressed', String(me.getAttribute('aria-pressed') !== 'true')));
+
   /* ---------- Workshop card ---------- */
   const ws = $('#workshop');
   const W = CONFIG.workshop, wsStart = new Date(W.start), wsEnd = new Date(wsStart.getTime() + W.minutes * 6e4);
   const pad = n => String(n).padStart(2, '0');
   let wsState = '';
+  // Date and time in the visitor's own zone, e.g. "Sat, 9 Jan 2027" and "8pm"
+  const wsTZ = userTZ || LONDON;
+  const wsDateText = fmt(wsStart, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, wsTZ).replace(/^(\w+)/, '$1,').replace(',,', ',');
+  const wsTimeText = (() => {
+    const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: wsTZ, hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(wsStart).forEach(x => { p[x.type] = x.value; });
+    return `${p.hour}${p.minute !== '00' ? `:${p.minute}` : ''}${(p.dayPeriod || '').toLowerCase().replace(/\./g, '').replace(/\s/g, '')}`;
+  })();
+  const cd = { d: $('[data-cd=d]'), h: $('[data-cd=h]'), m: $('[data-cd=m]'), s: $('[data-cd=s]') };
   const tickWorkshop = () => {
     const now = Date.now(), left = wsStart - now;
-    const state = now >= wsEnd ? 'replay' : now >= wsStart ? 'live' : left <= W.countdownHours * 36e5 ? 'countdown' : 'upcoming';
+    const state = now >= wsEnd ? 'replay' : now >= wsStart ? 'live' : 'upcoming';
     if (state !== wsState) {
       wsState = state; ws.dataset.state = state;
-      const external = state === 'live' || state === 'replay';
+      const external = state !== 'upcoming';
       ws.href = external ? W.liveUrl : W.pageUrl;
       if (external) { ws.target = '_blank'; ws.rel = 'noopener'; } else { ws.removeAttribute('target'); }
-      $('#ws-pill').textContent = { upcoming: 'UPCOMING · FREE LIVE WORKSHOP', countdown: 'STARTING SOON · FREE LIVE WORKSHOP', live: 'LIVE NOW · ON YOUTUBE', replay: 'REPLAY · FREE WORKSHOP' }[state];
-      $('#ws-cta').firstChild.textContent = { upcoming: 'Save my seat ', countdown: 'Save my seat ', live: 'Join live ', replay: 'Watch the replay ' }[state];
-      $('.ws-visual', ws).hidden = state === 'countdown';
-      $('.ws-count', ws).hidden = state !== 'countdown';
+      $('#ws-pill').textContent = { upcoming: 'UPCOMING · LIVE WORKSHOP', live: 'LIVE NOW · ON YOUTUBE', replay: 'REPLAY · WORKSHOP' }[state];
+      $('#ws-cta').firstChild.textContent = { upcoming: 'Save my seat ', live: 'Join live ', replay: 'Watch the replay ' }[state];
+      $('#ws-countdown').hidden = state !== 'upcoming';
     }
-    const local = sameAsLondon(wsStart) ? '' : ` (${hm(wsStart, userTZ)} your time)`;
-    // "Live online · (Sat 9 Jan) · 8pm UK · in N days" — the date gets a hand-drawn circle
-    const lead = $('#ws-lead'), date = $('#ws-date'), rest = $('#ws-meta');
-    const dated = state === 'upcoming' || state === 'countdown';
-    lead.hidden = date.hidden = !dated;
-    if (state === 'replay') rest.textContent = `Recorded ${wsStart.getUTCDate()} ${MONTH[wsStart.getUTCMonth()]} ${wsStart.getUTCFullYear()}`;
+    // "(Sat, 9 Jan 2027) · 8pm" — the date gets a hand-drawn circle
+    const date = $('#ws-date'), rest = $('#ws-meta');
+    date.hidden = state !== 'upcoming';
+    if (date.firstChild.nodeType === 3) date.firstChild.textContent = wsDateText;
+    if (state === 'replay') rest.textContent = `Recorded ${wsDateText}`;
     else if (state === 'live') rest.textContent = 'Streaming now on YouTube';
     else {
-      const a = londonParts(new Date(now)), b = londonParts(wsStart);
-      const days = Math.round((Date.UTC(b.year, b.month - 1, b.day) - Date.UTC(a.year, a.month - 1, a.day)) / 864e5);
-      rest.textContent = ` · 8pm UK${local} · ${days > 1 ? `in ${days} days` : days === 1 ? 'tomorrow' : 'today'}`;
-    }
-    if (state === 'countdown') {
-      const s = Math.max(0, Math.floor(left / 1e3));
-      $('#ws-tiles').innerHTML = [[Math.floor(s / 86400), 'DAYS'], [Math.floor(s / 3600) % 24, 'HRS'], [Math.floor(s / 60) % 60, 'MIN'], [s % 60, 'SEC']]
-        .map(([v, l]) => `<div><b>${pad(v)}</b><small>${l}</small></div>`).join('');
+      rest.textContent = ` · ${wsTimeText}`;
+      const t = Math.max(0, Math.floor(left / 1e3));
+      cd.d.textContent = pad(Math.floor(t / 86400)); cd.h.textContent = pad(Math.floor(t / 3600) % 24);
+      cd.m.textContent = pad(Math.floor(t / 60) % 60); cd.s.textContent = pad(t % 60);
     }
   };
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -137,7 +143,7 @@ const CONFIG = {
   if ('fetch' in window && location.protocol.startsWith('http')) {
     const ctl = 'AbortController' in window ? new AbortController() : null;
     if (ctl) setTimeout(() => ctl.abort(), 5000);
-    fetch('/api/feeds', { signal: ctl && ctl.signal }).then(r => r.ok ? r.json() : null).then(d => { if (d) { setVideo(d.video); setPost(d.post); } }).catch(() => {});
+    fetch('/api/feeds', { signal: ctl && ctl.signal }).then(r => r.ok ? r.json() : null).then(d => { if (d) { setVideo(d.video); /* the Substack card is a hand-picked featured essay, so it stays put */ } }).catch(() => {});
   }
 
   /* ---------- Newsletter ---------- */

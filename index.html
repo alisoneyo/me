@@ -28,7 +28,6 @@
 <body>
 <!-- Remix Icon 4.6.0 (Apache-2.0), only the icons this page uses -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-<symbol id="ri-map-pin-2-line" viewBox="0 0 24 24"><path d="M12 23.7279L5.63604 17.364C2.12132 13.8492 2.12132 8.15076 5.63604 4.63604C9.15076 1.12132 14.8492 1.12132 18.364 4.63604C21.8787 8.15076 21.8787 13.8492 18.364 17.364L12 23.7279ZM16.9497 15.9497C19.6834 13.2161 19.6834 8.78392 16.9497 6.05025C14.2161 3.31658 9.78392 3.31658 7.05025 6.05025C4.31658 8.78392 4.31658 13.2161 7.05025 15.9497L12 20.8995L16.9497 15.9497ZM12 13C10.8954 13 10 12.1046 10 11C10 9.89543 10.8954 9 12 9C13.1046 9 14 9.89543 14 11C14 12.1046 13.1046 13 12 13Z"/></symbol>
 <symbol id="ri-arrow-right-line" viewBox="0 0 24 24"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></symbol>
 <symbol id="ri-arrow-right-up-line" viewBox="0 0 24 24"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"/></symbol>
 <symbol id="ri-arrow-left-s-line" viewBox="0 0 24 24"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"/></symbol>
@@ -59,17 +58,18 @@
       </a>
     <div class="hero-in" data-hero>
 
-      <div class="eras" aria-label="My route: medical biochemistry, oil and gas, fintech, then AI">
-        <figure class="era"><img src="/job/assets/era-undergrad-thumb.webp" alt="" width="180" height="320"><figcaption>Biochem</figcaption></figure>
-        <figure class="era"><img src="/job/assets/era-oilgas-thumb.webp" alt="" width="427" height="320"><figcaption>Oil &amp; gas</figcaption></figure>
-        <figure class="era"><img src="/job/assets/era-fintech-thumb.webp" alt="" width="240" height="320"><figcaption>Fintech</figcaption></figure>
-        <figure class="era"><img src="/job/assets/era-creativeai-thumb.webp" alt="" width="213" height="320"><figcaption>AI, now</figcaption></figure>
-      </div>
+      <button type="button" class="me" id="me" aria-label="Alison Eyo. Hover or tap to see my route: medical biochemistry, oil and gas, fintech, then AI" aria-pressed="false">
+        <span class="me-eras" aria-hidden="true">
+          <span class="era"><img src="/job/assets/era-undergrad-thumb.webp" alt="" width="180" height="320"><small>Biochem</small></span>
+          <span class="era"><img src="/job/assets/era-oilgas-thumb.webp" alt="" width="427" height="320"><small>Oil &amp; gas</small></span>
+          <span class="era"><img src="/job/assets/era-fintech-thumb.webp" alt="" width="240" height="320"><small>Fintech</small></span>
+          <span class="era"><img src="/job/assets/era-creativeai-thumb.webp" alt="" width="213" height="320"><small>AI, now</small></span>
+        </span>
+        <span class="me-photo"><img src="/home/assets/portrait.webp" alt="" width="200" height="200"></span>
+        <span class="me-hint hand" aria-hidden="true">my route →</span>
+      </button>
       <h1><span class="name">Alison Eyo<span class="pk">.</span></span><span class="soft">Creative technologist &amp; designer.</span></h1>
-      <p class="meta">
-        <span class="with-ico"><svg class="ri" aria-hidden="true"><use href="#ri-map-pin-2-line"/></svg>Based in London</span><span class="dot-sep" aria-hidden="true">·</span>
-        <span class="tnum"><time id="london-time">--:--</time> there now<span id="time-diff"></span></span>
-      </p>
+      <p class="meta"><span class="flag" aria-hidden="true"><svg viewBox="0 0 60 30"><clipPath id="uk-c"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uk-c)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></span>Based in London</p>
     </div>
   </header>
 
@@ -78,23 +78,27 @@
     <a class="workshop" id="workshop" href="/ai/" data-state="upcoming">
       <canvas class="ws-canvas" width="48" height="30" aria-hidden="true"></canvas>
       <div class="ws-main">
-        <span class="pill"><span class="live-dot" aria-hidden="true"></span><span id="ws-pill">UPCOMING · FREE LIVE WORKSHOP</span></span>
+        <span class="pill"><span class="live-dot" aria-hidden="true"></span><span id="ws-pill">UPCOMING · LIVE WORKSHOP</span></span>
         <div class="ws-text">
           <span class="ws-title">How to Use AI to <span class="pk-d">Work Smarter &amp; Get More Done</span></span>
-          <span class="ws-meta"><span id="ws-lead">Live online · </span><span class="circled" id="ws-date">Sat 9 Jan<svg class="circle-draw" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 25 C6 10 40 4 66 5 C96 6 116 12 113 24 C110 37 74 41 50 40 C24 39 5 33 9 21 C12 13 24 9 36 8"/></svg></span><span id="ws-meta"> · 8pm UK</span></span>
+          <span class="ws-meta"><span class="circled" id="ws-date">Sat, 9 Jan 2027<svg class="circle-draw" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 25 C6 10 40 4 66 5 C96 6 116 12 113 24 C110 37 74 41 50 40 C24 39 5 33 9 21 C12 13 24 9 36 8"/></svg></span><span id="ws-meta"> · 8pm</span></span>
         </div>
-        <span class="btn-light" id="ws-cta">Save my seat <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-line"/></svg></span>
+        <div class="ws-actions">
+          <span class="btn-light" id="ws-cta">Save my seat <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-line"/></svg></span>
+          <div class="countdown" id="ws-countdown" aria-label="Time until the workshop">
+            <div><span data-cd="d">00</span><small>Days</small></div>
+            <div><span data-cd="h">00</span><small>Hrs</small></div>
+            <div><span data-cd="m">00</span><small>Mins</small></div>
+            <div><span data-cd="s">00</span><small>Secs</small></div>
+          </div>
+        </div>
       </div>
       <div class="ws-side ws-visual"><img src="/home/assets/workshop.webp" alt="" width="400" height="630" loading="lazy"></div>
-      <div class="ws-side ws-count" hidden>
-        <span class="mono-label">STARTS IN</span>
-        <div class="tiles" id="ws-tiles"></div>
-      </div>
     </a>
   </section>
 
   <section class="block" data-reveal>
-    <div class="sec-head"><h2>Watch</h2><a href="https://www.youtube.com/@thealisoneyo" target="_blank" rel="noopener">YouTube <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-up-line"/></svg></a></div>
+    <div class="sec-head"><h2>Watch</h2><span>Latest video</span></div>
     <div class="video" id="video" data-id="Xy4Fg7LvI9M">
       <div class="video-stage" data-scroll="video">
         <button class="video-frame" type="button" aria-label="Play: 4 Skills I'd learn if I started my tech career over in 2027">
@@ -102,22 +106,20 @@
           <span class="play" aria-hidden="true"><svg class="ri play-ico" aria-hidden="true"><use href="#ri-play-fill"/></svg></span>
         </button>
       </div>
-      <div class="video-row"><a class="video-title" href="https://www.youtube.com/watch?v=Xy4Fg7LvI9M" target="_blank" rel="noopener">4 Skills I'd learn if I started my tech career over in 2027</a><span class="faint nowrap" id="video-when">Latest</span></div>
+      <div class="video-row"><a class="video-title" href="https://www.youtube.com/watch?v=Xy4Fg7LvI9M" target="_blank" rel="noopener">4 Skills I'd learn if I started my tech career over in 2027</a><a class="more-yt" href="https://www.youtube.com/@thealisoneyo" target="_blank" rel="noopener">More on YouTube <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-up-line"/></svg></a></div>
     </div>
   </section>
 
   <section class="block" data-reveal>
     <div class="sec-head"><h2>Newsletter</h2><a href="https://thealisoneyo.substack.com" target="_blank" rel="noopener">Substack <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-up-line"/></svg></a></div>
     <p class="promise">Notes for curious builders on products, experiences and <span class="pk">careers.</span></p>
-    <a class="post" id="post" href="https://thealisoneyo.substack.com/p/land-a-high-paying-role-in-a-new" target="_blank" rel="noopener">
-      <span class="post-body">
-        <span class="post-text">
-          <span class="post-kicker">Latest letter</span>
-          <span class="post-title" data-f="title">Landing a role in an industry you don’t have experience in</span>
-          <span class="post-excerpt" data-f="excerpt">The job hunting struggle we don’t talk about enough</span>
-          <span class="post-read faint" data-f="meta">13 Oct 2026 · 1 min read</span>
-        </span>
-        <img class="post-img" data-f="image" src="https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F902bcef7-c24a-4ba8-a088-6638469e740f_1440x600.png" alt="" loading="lazy" width="160" height="120">
+    <a class="post featured" id="post" href="https://thealisoneyo.substack.com/p/resisting-cognitive-surrender-are" target="_blank" rel="noopener">
+      <span class="post-cover"><img src="https://substackcdn.com/image/fetch/w_1100,c_limit,f_auto,q_auto:good/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F06c998a6-5bde-42e4-8fde-d2f94f0617d0_1376x768.png" alt="" loading="lazy" width="1376" height="768"></span>
+      <span class="post-text">
+        <span class="post-kicker">Featured essay · 19 min read</span>
+        <span class="post-title">Resisting cognitive surrender: Are you using AI or letting it think for you?</span>
+        <span class="post-excerpt">Tony Fadell’s warning about “cognitive surrender”, and how to use ChatGPT, Claude, and AI tools without outsourcing your judgment, creativity, or point of view.</span>
+        <span class="post-read">Read the essay <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-line"/></svg></span>
       </span>
     </a>
     <form class="subscribe" id="subscribe" action="https://thealisoneyo.substack.com/subscribe" method="get" target="_blank" novalidate>
