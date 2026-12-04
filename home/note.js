@@ -13,6 +13,14 @@
   const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
   let opener = null;
 
+  // The envelope is designed at 700px and scaled as one object to fit the screen, like a real postcard
+  const stage = form, fit = $('.env-fit');
+  const fitToScreen = () => {
+    const sc = Math.min(1, (innerWidth - 24) / 700, (innerHeight - 90) / (fit.offsetHeight || 600));
+    stage.style.setProperty('--s', sc.toFixed(4));
+    stage.style.height = `${Math.ceil(fit.offsetHeight * sc) + 44}px`;
+  };
+  addEventListener('resize', () => { if (dlg.open) fitToScreen(); });
   const open = el => {
     opener = el;
     if (el && el.dataset.notePrefill && !msg.value.trim()) msg.value = el.dataset.notePrefill;
@@ -20,6 +28,7 @@
     form.classList.remove('sealed', 'flown'); done.hidden = true; err.textContent = '';
     send.disabled = false;
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    fitToScreen();
     document.documentElement.classList.add('note-open');
     requestAnimationFrame(() => { dlg.classList.add('in'); setTimeout(() => msg.focus({ preventScroll: true }), reduce ? 0 : 450); });
   };
