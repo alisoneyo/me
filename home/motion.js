@@ -1,8 +1,7 @@
 /* Alison Eyo · home hub · visuals and scroll interactions
    - window-blind shadows swaying over the hero (from /job)
    - a warm brown glow canvas on the workshop card (from /ai and /job)
-   - Apple-style scroll: the hero eases back, the video grows into place,
-     and a frosted bar slides in once the hero has gone */
+   - Apple-style scroll: the hero eases back, the video grows into place */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -50,14 +49,13 @@
   };
 
   /* ---------- Scroll-linked progress (--p from 0 to 1) ---------- */
-  const hero = $('#hero'), heroIn = $('[data-hero]'), heroBg = $('.hero-bg'), bar = $('#bar');
+  const hero = $('#hero'), heroIn = $('[data-hero]'), heroBg = $('.hero-bg');
   const tracked = $$('[data-scroll]');
   const progress = el => {
     const r = el.getBoundingClientRect(), vh = innerHeight;
     // 0 when the top edge meets the bottom of the screen, 1 when it reaches 30% from the top
     return clamp((vh - r.top) / (vh * .7));
   };
-  let barOn = false;
   const onScroll = () => {
     const y = scrollY, hh = hero.offsetHeight;
     const hp = clamp(y / (hh * 1.1));
@@ -67,8 +65,6 @@
       heroBg.style.opacity = (1 - hp * .9).toFixed(3);
     }
     tracked.forEach(el => el.style.setProperty('--p', still ? 1 : progress(el).toFixed(3)));
-    const on = y > hh * .8;
-    if (on !== barOn) { barOn = on; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); $$('a', bar).forEach(a => { a.tabIndex = on ? 0 : -1; }); }
   };
   let ticking = false;
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });

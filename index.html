@@ -40,15 +40,6 @@
 <symbol id="ri-bank-card-line" viewBox="0 0 24 24"><path d="M3.00488 2.99979H21.0049C21.5572 2.99979 22.0049 3.4475 22.0049 3.99979V19.9998C22.0049 20.5521 21.5572 20.9998 21.0049 20.9998H3.00488C2.4526 20.9998 2.00488 20.5521 2.00488 19.9998V3.99979C2.00488 3.4475 2.4526 2.99979 3.00488 2.99979ZM20.0049 10.9998H4.00488V18.9998H20.0049V10.9998ZM20.0049 8.99979V4.99979H4.00488V8.99979H20.0049ZM14.0049 14.9998H18.0049V16.9998H14.0049V14.9998Z"/></symbol>
 <symbol id="ri-mic-line" viewBox="0 0 24 24"><path d="M11.9998 3C10.3429 3 8.99976 4.34315 8.99976 6V10C8.99976 11.6569 10.3429 13 11.9998 13C13.6566 13 14.9998 11.6569 14.9998 10V6C14.9998 4.34315 13.6566 3 11.9998 3ZM11.9998 1C14.7612 1 16.9998 3.23858 16.9998 6V10C16.9998 12.7614 14.7612 15 11.9998 15C9.23833 15 6.99976 12.7614 6.99976 10V6C6.99976 3.23858 9.23833 1 11.9998 1ZM3.05469 11H5.07065C5.55588 14.3923 8.47329 17 11.9998 17C15.5262 17 18.4436 14.3923 18.9289 11H20.9448C20.4837 15.1716 17.1714 18.4839 12.9998 18.9451V23H10.9998V18.9451C6.82814 18.4839 3.51584 15.1716 3.05469 11Z"/></symbol>
 </svg>
-<!-- Frosted bar that slides in once the hero has scrolled away -->
-<div class="bar" id="bar" aria-hidden="true">
-  <a class="bar-in" href="#top" tabindex="-1">
-    <svg class="mark" viewBox="0 0 130 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 127 C10 144 33 125 48 96 C65 65 68 28 73 10 C71 47 57 80 65 108 C69 122 79 146 87 141 C94 135 81 103 66 99 C51 91 28 88 20 97 C8 110 53 105 116 96"/></g><circle fill="#E50050" cx="108" cy="137" r="9"/></svg>
-    <span class="bar-name">Alison Eyo</span>
-  </a>
-  <span class="bar-live"><span class="live-dot" aria-hidden="true"></span>Free workshop · Sat 9 Jan</span>
-  <a class="bar-cta" href="/ai/" tabindex="-1">Save my seat</a>
-</div>
 
 <div class="hero-bg" aria-hidden="true"><div class="hero-glow"></div><div class="hero-blinds"><div class="blinds blinds-a"></div><div class="blinds blinds-b"></div></div><div class="hero-fade"></div></div>
 
@@ -161,12 +152,7 @@
     <div class="sec-head"><h2>Talk</h2></div>
     <div class="talk">
       <div class="booking" id="booking">
-        <div class="seg" role="tablist" aria-label="Ways to work with me">
-          <span class="seg-pill" aria-hidden="true"></span>
-          <button type="button" role="tab" id="tab-call" aria-controls="panel-call" aria-selected="true">1:1 call</button>
-          <button type="button" role="tab" id="tab-speak" aria-controls="panel-speak" aria-selected="false" tabindex="-1">Speaking</button>
-        </div>
-        <div class="panel" id="panel-call" role="tabpanel" aria-labelledby="tab-call">
+        <div class="panel" id="panel-call">
         <div class="booking-head">
           <h2 class="booking-title">Book a 1:1 call with me</h2>
           <p class="booking-desc">Time to think through your career, product, portfolio, positioning, relocation or next big move.</p>
@@ -187,20 +173,15 @@
         </div>
         <a class="cta" id="book-cta" href="#" hidden></a>
         </div>
-        <div class="panel" id="panel-speak" role="tabpanel" aria-labelledby="tab-speak" hidden>
-          <div class="booking-head">
-            <h2 class="booking-title">Invite me to speak</h2>
-            <p class="booking-desc">I talk about AI, design, careers, creativity and building a sharper mind.</p>
-          </div>
-          <div class="topics">
-            <span><svg class="ri" aria-hidden="true"><use href="#ri-mic-line"/></svg>AI</span>
-            <span><svg class="ri" aria-hidden="true"><use href="#ri-mic-line"/></svg>Design</span>
-            <span><svg class="ri" aria-hidden="true"><use href="#ri-mic-line"/></svg>Careers</span>
-            <span><svg class="ri" aria-hidden="true"><use href="#ri-mic-line"/></svg>Creativity</span>
-            <span><svg class="ri" aria-hidden="true"><use href="#ri-mic-line"/></svg>Building a sharper mind</span>
-          </div>
-          <button type="button" class="cta speak-cta" data-note data-note-prefill="Hi Alison, I'd love to invite you to speak at…">Send an invitation <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-line"/></svg></button>
+      </div>
+      <div class="speaking">
+        <span class="speaking-icon" aria-hidden="true"><svg class="ri"><use href="#ri-mic-line"/></svg></span>
+        <div class="speaking-text">
+          <h2 class="speaking-title">Speaking</h2>
+          <p>I talk about AI, design, careers, creativity and building a sharper mind.</p>
         </div>
+        <div class="topics"><span>AI</span><span>Design</span><span>Careers</span><span>Creativity</span><span>A sharper mind</span></div>
+        <button type="button" class="speaking-cta" data-note data-note-prefill="Hi Alison, I'd love to invite you to speak at…">Invite me to speak <svg class="ri" aria-hidden="true"><use href="#ri-arrow-right-line"/></svg></button>
       </div>
     </div>
   </section>
