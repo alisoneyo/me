@@ -30,6 +30,12 @@ module.exports = async (req, res) => {
       html: `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.6;white-space:pre-wrap">${esc(message)}</div><p style="font-family:sans-serif;color:#5C5457">— ${esc(name)} (<a href="mailto:${esc(email)}">${esc(email)}</a>)${tz ? `<br>Time zone: ${esc(tz)}` : ''}</p>`
     })
   }).catch(() => null);
-  if (!r || !r.ok) return res.status(502).json({ error: 'send failed' });
+  if (!r || !r.ok) {
+    // Pass on Resend's own reason (e.g. an unverified domain) so the problem is easy to spot; never the key.
+    let reason = r ? `${r.status}` : 'no response';
+    try { const j = await r.json(); reason = `${r.status} ${j.name || ''} ${j.message || ''}`.trim(); } catch (e) {}
+    console.error('note send failed:', reason);
+    return res.status(502).json({ error: 'send failed', reason });
+  }
   return res.status(200).json({ ok: true });
 };
