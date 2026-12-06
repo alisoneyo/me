@@ -152,7 +152,7 @@ const CONFIG = {
   if ('fetch' in window && location.protocol.startsWith('http')) {
     const ctl = 'AbortController' in window ? new AbortController() : null;
     if (ctl) setTimeout(() => ctl.abort(), 5000);
-    fetch('/api/feeds', { signal: ctl && ctl.signal }).then(r => r.ok ? r.json() : null).then(d => { if (d) { setVideo(d.video); /* the Substack card is a hand-picked featured essay, so it stays put */ } }).catch(() => {});
+    fetch('/api/feeds/', { signal: ctl && ctl.signal }).then(r => r.ok ? r.json() : null).then(d => { if (d) { setVideo(d.video); /* the Substack card is a hand-picked featured essay, so it stays put */ } }).catch(() => {});
   }
 
   /* ---------- Newsletter ---------- */

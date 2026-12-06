@@ -79,7 +79,7 @@
     send.disabled = true; send.firstChild.textContent = 'Sending… ';
     let ok = false, fallback = false;
     try {
-      const r = await fetch('/api/note', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, message: text, timeZone: tz, page: location.href }) });
+      const r = await fetch('/api/note/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, message: text, timeZone: tz, page: location.href }) });
       ok = r.ok; fallback = r.status === 501 || r.status === 404;
     } catch (x) { fallback = true; }
     send.firstChild.textContent = 'Send ';
