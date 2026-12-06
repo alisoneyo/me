@@ -47,6 +47,21 @@
 
   const mailto = (name, email, text) => `mailto:${TO}?subject=${encodeURIComponent(`A note from ${name}`)}&body=${encodeURIComponent(`${text}\n\n— ${name} (${email})`)}`;
 
+  // If the note can't be sent from the page, offer two ways that work anywhere, including
+  // in-app browsers (Instagram, TikTok) where opening the mail app is blocked.
+  const inApp = /Instagram|FBAN|FBAV|TikTok|musical_ly|Line\//i.test(navigator.userAgent);
+  const offerBackup = (name, email, text) => {
+    const body = `${text}\n\n— ${name} (${email})`;
+    err.innerHTML = `<span>It didn’t go through from here. Copy your note and email it to <b>${TO}</b>.</span><span class="note-backup"><button type="button" class="nb-copy">Copy note</button>${inApp ? '' : '<a class="nb-mail">Open email app</a>'}</span>`;
+    const copyBtn = err.querySelector('.nb-copy');
+    copyBtn.addEventListener('click', () => {
+      const done = () => { copyBtn.textContent = 'Copied ✓'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(`To: ${TO}\n\n${body}`).then(done).catch(() => { msg.select(); });
+      else msg.select();
+    });
+    const m = err.querySelector('.nb-mail'); if (m) m.href = mailto(name, email, text);
+  };
+
   const sealAndFly = name => new Promise(res => {
     if (reduce) { res(); return; }
     form.classList.add('sealed');                         // postcard slides in, flap closes
@@ -68,8 +83,7 @@
       ok = r.ok; fallback = r.status === 501 || r.status === 404;
     } catch (x) { fallback = true; }
     send.firstChild.textContent = 'Send ';
-    if (!ok && fallback) { location.href = mailto(name, email, text); send.disabled = false; err.textContent = 'Opening your email app with your note…'; return; }
-    if (!ok) { send.disabled = false; err.innerHTML = 'That didn’t send. <a></a>'; const a = err.querySelector('a'); a.href = mailto(name, email, text); a.textContent = 'Email it instead'; return; }
+    if (!ok) { send.disabled = false; offerBackup(name, email, text); return; }
     await sealAndFly(name);
     $('#note-done-msg').textContent = `I’ll reply to ${email}.`;
     done.hidden = false;
