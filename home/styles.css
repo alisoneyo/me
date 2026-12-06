@@ -137,7 +137,8 @@ h1,h2,p{margin:0}
 .tiles div{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 0}
 .tiles b{font-weight:400;font-size:24px;color:#fff}
 .tiles small{font-size:9px;letter-spacing:.08em;color:var(--on-dark)}
-@media (max-width:560px){.ws-visual{min-height:220px;margin-top:0}.ws-main{padding:26px}}
+@media (max-width:640px){.ws-visual{display:none}}
+@media (max-width:560px){.ws-main{padding:26px}}
 
 /* ---------- video: grows into place as you scroll ---------- */
 .video{display:flex;flex-direction:column;gap:16px}
