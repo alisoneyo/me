@@ -8,7 +8,7 @@ The page at **https://www.thealisoneyo.com/** (`/index.html`), built from the Cl
 - `home/motion.js`: visuals and scroll: the swaying window-blind shadows over the hero (from /job), the brown glow canvases on the workshop card and closing panel, the frosted bar, and the scroll-linked effects (hero eases back, video grows into place, the closing name rises). All of it stops with reduced motion or data saver.
 - `home/assets/`: avatar and workshop picture (cropped from `/job` and `/ai` images)
 - `home/note.js`: the leave-a-note postcard. The footer envelope, the 👋 portrait and "Send an invitation" (Speaking tab) open it.
-- `/api/note.js`: sends a postcard to your inbox with Resend. `RESEND_API_KEY` is set in Vercel → Settings → Environment Variables (Production) (optional: `NOTE_TO`, and `NOTE_FROM` once your domain is verified in Resend). Until then, Send opens the visitor's email app with the note already written.
+- `/api/note.js`: sends a postcard to your inbox with Resend. `RESEND_API_KEY` is set in Vercel → Settings → Environment Variables (Production) (optional: `NOTE_TO`). `NOTE_FROM` is `Notes <notes@thealisoneyo.com>`, sent from the domain verified in Resend (DNS on Cloudflare). If a send fails, the postcard offers a Copy note backup.
 - `/api/feeds.js`: a Vercel function that returns the latest long-form YouTube video (Shorts skipped) and the latest Substack post. The edge caches it for 30 minutes. The page swaps them in on load and keeps its built-in copy if the function fails.
 
 ## Settings (`CONFIG` in `home/main.js`)
