@@ -49,7 +49,7 @@
 
   // If the note can't be sent from the page, offer two ways that work anywhere, including
   // in-app browsers (Instagram, TikTok) where opening the mail app is blocked.
-  const inApp = /Instagram|FBAN|FBAV|TikTok|musical_ly|Line\//i.test(navigator.userAgent);
+  const inApp = /Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|Line\//i.test(navigator.userAgent);
   const offerBackup = (name, email, text) => {
     const body = `${text}\n\n— ${name} (${email})`;
     err.innerHTML = `<span>It didn’t go through from here. Copy your note and email it to <b>${TO}</b>.</span><span class="note-backup"><button type="button" class="nb-copy">Copy note</button>${inApp ? '' : '<a class="nb-mail">Open email app</a>'}</span>`;
