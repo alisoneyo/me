@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects (replaces the redirects in vercel.json)
+/jobs        /job/   302
+/jobs/       /job/   302
+/jobs/*      /job/:splat   302
+/os          https://thealisoneyo.serlzo.me/career-os-your-ai-job-application-system   302
+/os/         https://thealisoneyo.serlzo.me/career-os-your-ai-job-application-system   302

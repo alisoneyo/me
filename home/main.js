@@ -254,7 +254,7 @@ const CONFIG = {
     if (!s) { cta.hidden = true; note.hidden = !bk.booked; return; }
     cta.href = calUrl(s); cta.target = '_blank'; cta.rel = 'noopener';
     cta.innerHTML = `Book ${DOW[sel.day.getDay()]} ${sel.day.getDate()} ${MON[sel.day.getMonth()]}, ${label(s)} · ${B.price} ${ico('arrow-right-line')}`;
-    note.textContent = 'Next: your name and email, then pay securely with Cal.com. You’ll get a Google Meet link.'; note.hidden = false;
+    note.hidden = !bk.booked;
     if (cta.hidden) { cta.hidden = false; if (!reduce) { cta.style.animation = 'none'; void cta.offsetWidth; cta.style.animation = ''; } }
   };
 
