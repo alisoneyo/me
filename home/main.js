@@ -340,9 +340,8 @@ const CONFIG = {
 
   /* ---------- Webinar card: registered visitors go straight to the replay ---------- */
   try {
-    const wb = document.getElementById('webinar');
-    if (wb && localStorage.getItem('ae_webinar_registered') === '1') {
-      wb.href = '/replay/';
+    if (localStorage.getItem('ae_webinar_registered') === '1') {
+      document.querySelectorAll('[data-webinar-link]').forEach(a => { a.href = '/replay/'; });
       const c = document.getElementById('webinar-cta');
       if (c) c.firstChild.textContent = 'Watch the replay ';
     }
