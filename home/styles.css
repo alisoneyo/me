@@ -307,33 +307,21 @@ h1,h2,p{margin:0}
 @media (max-width:560px){.speaking{min-height:320px}}
 
 /* ---------- webinar (funnel to /job, or /replay once registered) ----------
-   Styled after the YouTube thumbnail: dusty pink, Alison cut in from the left, a brush stroke under the title. */
-.wb{--blush:#DEBBBF;--plum:#2A0F1A;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);min-height:300px;border-radius:24px;overflow:hidden;background:var(--blush);color:var(--plum);box-shadow:0 2px 4px rgba(17,17,17,.06),0 40px 80px -44px rgba(120,30,60,.55);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-.wb:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(17,17,17,.06),0 48px 90px -40px rgba(120,30,60,.6)}
-.wb-photo{position:relative;align-self:stretch;min-height:260px;overflow:hidden}
-.wb-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:0% 100%;-webkit-mask-image:linear-gradient(to right,#000 80%,transparent 99%);mask-image:linear-gradient(to right,#000 80%,transparent 99%);transform-origin:30% 100%;transform:translateY(calc((1 - var(--p,1)) * 30px));transition:transform .9s var(--spring)}
-.wb:hover .wb-photo img{transform:translateY(0) rotate(-1.5deg) scale(1.03)}
-.wb-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:32px 32px 32px 12px;min-width:0}
-.wb-pill{display:inline-flex;align-items:center;gap:9px;font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-.wb-dot{width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 rgba(229,0,80,.5);animation:wb-ping 2.4s var(--ease) infinite}
-@keyframes wb-ping{0%{box-shadow:0 0 0 0 rgba(229,0,80,.45)}70%,100%{box-shadow:0 0 0 10px rgba(229,0,80,0)}}
-.wb-title{position:relative;font-size:clamp(26px,3.4vw,36px);font-weight:600;letter-spacing:-.045em;line-height:1.02;max-width:12.5ch;padding-bottom:14px}
-.wb-hi{color:var(--pink)}
-.wb-brush{position:absolute;left:12%;right:-6%;bottom:0;width:94%;height:14px;overflow:visible}
-.wb-brush path{fill:none;stroke:var(--pink);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1));transition:stroke-dashoffset .2s linear}
-.wb-cta{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:14px 22px;border-radius:999px;background:var(--plum);color:#fff;font:600 14px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;transition:background .25s,transform .2s var(--spring)}
+   A still from the webinar, then the title and button underneath, like the video above. No heading, just the divider. */
+.block:has(>.wb){border-top:1px solid var(--divider);padding-top:var(--gap)}
+.wb{display:flex;flex-direction:column;gap:16px}
+.wb-frame{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--espresso);box-shadow:0 30px 60px -30px rgba(20,14,10,.45)}
+.wb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.wb:has(a:hover) .wb-img{transform:scale(1.035)}
+.wb-row{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.wb-title{flex:1 1 320px}
+.wb:has(a:hover) .wb-title{color:var(--pink)}
+.wb:has(a:hover) .wb-cta{background:var(--pink)}
+.wb-cta{flex:none}
 .wb-cta .ri{transition:transform .35s var(--ease)}
-.wb:hover .wb-cta{background:var(--pink)}
-.wb:hover .wb-cta .ri{transform:translateX(4px)}
-.wb:active .wb-cta{transform:scale(.97)}
-@media (max-width:640px){
-  .wb{grid-template-columns:minmax(0,1fr);min-height:0}
-  .wb-text{order:-1;padding:26px 24px 20px}
-  .wb-cta{width:100%;justify-content:center;box-sizing:border-box}
-  .wb-photo{height:290px;min-height:0}
-  .wb-photo img{object-fit:cover;object-position:40% 0%;-webkit-mask-image:none;mask-image:none}
-}
-@media (prefers-reduced-motion:reduce){.wb-dot{animation:none}.wb-photo img,.wb-brush path{transition:none}}
+.wb:has(a:hover) .wb-cta .ri{transform:translateX(3px)}
+@media (max-width:640px){.wb-cta{width:100%;justify-content:center;box-sizing:border-box}}
+@media (prefers-reduced-motion:reduce){.wb-img{transition:none}}
 
 /* ---------- replays ---------- */
 .replays{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
