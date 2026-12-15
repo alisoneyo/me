@@ -306,6 +306,27 @@ h1,h2,p{margin:0}
 .speak-mark{position:absolute;z-index:-1;left:50%;bottom:58px;white-space:nowrap;font-weight:500;font-size:46cqw;line-height:1;letter-spacing:calc(-.065em + (1 - var(--p)) * .06em);color:transparent;background:linear-gradient(180deg,rgba(250,248,243,.16),rgba(250,248,243,.02));-webkit-background-clip:text;background-clip:text;transform:translate3d(-50%,calc((1 - var(--p)) * 40%),0);pointer-events:none}
 @media (max-width:560px){.speaking{min-height:320px}}
 
+/* ---------- free webinar (funnel to /job) ---------- */
+.fw{position:relative;display:flex;align-items:stretch;gap:24px;padding:28px;border-radius:24px;background:#fff;border:1px solid var(--border);overflow:hidden;box-shadow:0 1px 2px rgba(20,14,10,.04);transition:border-color .3s,box-shadow .5s var(--ease),transform .5s var(--ease)}
+.fw::before{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,var(--pink-soft),transparent);pointer-events:none}
+.fw:hover{border-color:var(--sep);box-shadow:var(--shadow);transform:translateY(-2px)}
+.fw:hover .buy{background:var(--pink)}
+.fw:hover .buy .ri{transform:translateX(3px)}
+.fw .buy .ri{transition:transform .35s var(--ease)}
+.fw-text{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.fw-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:var(--chip);font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fw-pill .live-dot{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 3px rgba(43,209,95,.18)}
+.fw-title{font-size:26px;font-weight:500;letter-spacing:-.035em;line-height:1.12;max-width:16ch}
+.fw-desc{font-size:14px;color:var(--muted);line-height:1.5;max-width:42ch}
+.fw .buy{margin-top:6px}
+.fw-fan{position:relative;flex:0 0 220px;min-height:220px}
+.fw-fan img{position:absolute;left:50%;top:50%;width:96px;height:136px;object-fit:cover;border-radius:12px;border:3px solid #fff;box-shadow:0 10px 24px -10px rgba(20,14,10,.45);transform:translate(var(--x),-58%) rotate(var(--r));transition:transform .6s var(--spring)}
+.fw:hover .fw-fan img:nth-child(1){transform:translate(calc(var(--x) - 14%),-60%) rotate(calc(var(--r) - 4deg))}
+.fw:hover .fw-fan img:nth-child(3){transform:translate(calc(var(--x) + 14%),-60%) rotate(calc(var(--r) + 4deg))}
+.fw-hand{position:absolute;left:0;right:0;bottom:0;text-align:center;font:700 20px/1 var(--hand);color:var(--pink);transform:rotate(-3deg)}
+@media (max-width:640px){.fw{flex-direction:column-reverse;padding:22px;gap:18px}.fw-fan{flex-basis:auto;min-height:190px}.fw-fan img{width:86px;height:122px}.fw-title{font-size:23px}.fw .buy{width:100%;justify-content:center;box-sizing:border-box}}
+@media (prefers-reduced-motion:reduce){.fw-fan img{transition:none}}
+
 /* ---------- replays ---------- */
 .replays{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .replays:has(> :only-child){grid-template-columns:minmax(0,1fr)}
