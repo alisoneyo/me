@@ -359,8 +359,6 @@ const CONFIG = {
         const day = start.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
         const mins = Math.round((end - start) / 60000);
         document.getElementById('mv-meta').textContent = `${day} · ${time} · ${mins} min`;
-        document.getElementById('mv-mon').textContent = start.toLocaleDateString(loc, { month: 'short' });
-        document.getElementById('mv-day').textContent = start.getDate();
       }
     }
   } catch (e) {}
