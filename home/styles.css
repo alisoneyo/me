@@ -310,7 +310,7 @@ h1,h2,p{margin:0}
    A still from the webinar, then the title and button underneath, like the video above. No heading, just the divider. */
 .block:has(>.wb){border-top:1px solid var(--divider);padding-top:var(--gap)}
 .wb{display:flex;flex-direction:column;gap:16px}
-.wb-frame{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--border);overflow:hidden;background:var(--espresso);box-shadow:0 30px 60px -30px rgba(20,14,10,.45)}
+.wb-frame{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--espresso);box-shadow:0 30px 60px -30px rgba(20,14,10,.45)}
 .wb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .wb:has(a:hover) .wb-img{transform:scale(1.035)}
 .wb-img{background:#FBFAF6}
