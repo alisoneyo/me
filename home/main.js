@@ -337,4 +337,14 @@ const CONFIG = {
   /* ---------- Start ---------- */
   tickClock(); tickWorkshop();
   setInterval(() => { tickClock(); tickWorkshop(); }, 1000);
+
+  /* ---------- Webinar card: registered visitors go straight to the replay ---------- */
+  try {
+    const wb = document.getElementById('webinar');
+    if (wb && localStorage.getItem('ae_webinar_registered') === '1') {
+      wb.href = '/replay/';
+      const c = document.getElementById('webinar-cta');
+      if (c) c.firstChild.textContent = 'Watch the replay ';
+    }
+  } catch (e) {}
 })();
