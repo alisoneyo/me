@@ -313,10 +313,6 @@ h1,h2,p{margin:0}
 .wb-frame{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--espresso);box-shadow:0 30px 60px -30px rgba(20,14,10,.45)}
 .wb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .wb:has(a:hover) .wb-img{transform:scale(1.035)}
-.wb-img{background:#FBFAF6}
-.wb-pip{position:absolute;inset:auto 3.5% 7% auto;height:auto;width:27%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 14px 30px -12px rgba(20,14,10,.45);transform:translateY(calc((1 - var(--p,1)) * 18px)) rotate(1.5deg);transition:transform .6s var(--spring)}
-.wb:has(a:hover) .wb-pip{transform:translateY(-4px) rotate(0deg) scale(1.03)}
-@media (max-width:640px){.wb-pip{width:30%;border-width:2px;border-radius:10px}}
 .wb-row{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap}
 .wb-title{flex:1 1 320px}
 .wb:has(a:hover) .wb-title{color:var(--pink)}
