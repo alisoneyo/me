@@ -347,19 +347,4 @@ const CONFIG = {
     }
   } catch (e) {}
 
-  /* ---------- Maven lightning lesson: visitor's own time, hidden once it ends ---------- */
-  try {
-    const mv = document.getElementById('maven');
-    if (mv) {
-      const start = new Date(mv.dataset.start), end = new Date(mv.dataset.end);
-      if (Date.now() > end.getTime()) mv.remove();
-      else {
-        const loc = 'en-GB';
-        const time = start.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).replace(' AM', 'am').replace(' PM', 'pm').replace(':00', '');
-        const day = start.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
-        const mins = Math.round((end - start) / 60000);
-        document.getElementById('mv-meta').textContent = `${day} · ${time} · ${mins} min`;
-      }
-    }
-  } catch (e) {}
 })();
