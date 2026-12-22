@@ -1,0 +1,31 @@
+# Alison Eyo
+
+> Alison Eyo is a London-based creative technologist and AI product designer. She teaches people to use AI to work smarter and land better-paid roles, through free workshops, YouTube videos, a Substack newsletter, 1:1 calls and digital tools. Official site: https://www.thealisoneyo.com/
+
+## About
+- Name: Alison Eyo
+- Based in: London, United Kingdom
+- Work: Senior AI product designer; creative technologist
+- Topics: AI product design, product strategy for designers, career change into new industries, resumes and job applications, AI productivity (Claude, Obsidian)
+
+## Pages
+- [Home](https://www.thealisoneyo.com/): workshops, videos, newsletter, shop, 1:1 calls and speaking
+- [AI workshop](https://www.thealisoneyo.com/ai/): "How to Use AI to Work Smarter & Get More Done", free live workshop, 9 January 2027
+- [Career webinar](https://www.thealisoneyo.com/job/): "How to land a high-paying role in a new industry"
+- [Webinar replay](https://www.thealisoneyo.com/replay/): replay of the career webinar and Career OS
+
+## Offers
+- [Design for Growth: Product Strategy for Designers](https://maven.com/alisoneyo/design-for-growth): live course on Maven, cohort starting 30 January 2027
+- [Career OS](https://thealisoneyo.serlzo.me/career-os-your-ai-job-application-system): AI job application system, with a resume template
+- [The Claude Course Guide](https://thealisoneyo.serlzo.me/build-better-with-ai-the-claude-course-guide): free official Anthropic courses, put in order
+- 1:1 calls: 45 minutes, booked on the home page
+
+## Elsewhere
+- YouTube: https://www.youtube.com/@thealisoneyo
+- Substack: https://thealisoneyo.substack.com
+- LinkedIn: https://www.linkedin.com/in/alison-eyo/
+- Instagram: https://www.instagram.com/thealisoneyo
+- Maven: https://maven.com/alisoneyo
+
+## Contact
+- Speaking invitations and notes: the "Invite me to speak" button and the postcard on the home page
