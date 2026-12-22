@@ -2,14 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.thealisoneyo.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.thealisoneyo.com/ai/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.thealisoneyo.com/job/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://www.thealisoneyo.com/replay/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>
